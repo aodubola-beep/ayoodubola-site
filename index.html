@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Ayo Odubola is a product designer and product manager. Case studies on an AI agent in Slack, an AI vendor-matching app, a strength-training feature and sales compliance.">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,400i,600&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Mansalva&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@400;700&display=swap');
 body{margin:0;background:#FBF3EC}
@@ -718,7 +719,19 @@ html{scroll-behavior:smooth}
 .top .hero{padding-top:112px!important}
 .hs .gw svg.sp{left:-6px;top:-34px}
 .nv2:not(.open) a{display:none!important}
-.wg .pvs .st.d .sfx{zoom:.37!important}
+.wg .pvs .st.d .sfx{zoom:1!important;transform:scale(.37);transform-origin:center center}
+}
+/* mobile menu: no tab; cream lines on plum, opens as a floating card */
+@media (max-width:860px){
+.nv2,.nv2.open{background:none;border-radius:0;height:auto;padding:0;top:16px;right:14px}
+.nv2::before,.nv2::after{display:none!important}
+.nv2 .mb{width:44px;height:44px;align-items:center;gap:6px;border-radius:50%;align-self:flex-end}
+.nv2 .mb i{width:24px;height:2.5px;background:#FBF3EC}
+.nv2.open .mb i:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.nv2.open .mb i:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.nv2.open{background:#FBF3EC;border-radius:22px;padding:0 0 22px 28px;gap:16px;box-shadow:0 18px 40px -16px rgba(30,10,22,.55)}
+.nv2.open .mb i{background:#4F1F3A}
+.nv2.open a,.nv2.open a.c{margin:0 20px 0 0!important;padding:2px 0!important}
 }
 
 .hero.hs .slot{font-size:1.07em;line-height:1}
