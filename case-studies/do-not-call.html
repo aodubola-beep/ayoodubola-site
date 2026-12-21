@@ -32,7 +32,7 @@
 
 <header class="hdr">
   <a class="lg" href="../index.html" aria-label="Ayo Odubola, home"><span class="logo" role="img" aria-label="ao"></span></a>
-  <nav class="nv2" aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../about.html">About</a><a class="keep" href="../index.html#contact">Contact</a></nav>
+  <nav class="nv2" aria-label="Main"><button class="mb" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../about.html">About</a><a class="keep" href="../index.html#contact">Contact</a></nav><script>(function(){var n=document.querySelector(".nv2"),b=n.querySelector(".mb");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu")});n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script>
 </header>
 
 <main>
