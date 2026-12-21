@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inspira · demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#8E80F2;--o:#FF6429;--pk:#E74E91;--bg:#F7F7F7;--ink:#323232;--mute:#8a8a8a;--ease:cubic-bezier(.4,0,.2,1);
+  --f:"Plus Jakarta Sans",-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#EFE7E1}
+html.loop,html.loop body{background:transparent}
+body{display:flex;align-items:center;justify-content:center;font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased}
+#fit{width:407px;height:866px;flex:none;transform-origin:center center;border-radius:56px;background:#161616;padding:7px}
+html:not(.loop) #fit{box-shadow:0 30px 80px rgba(60,30,40,.25)}
+#phone{position:relative;width:393px;height:852px;border-radius:49px;overflow:hidden;background:var(--bg);isolation:isolate}
+#phone *{transition-timing-function:var(--ease)}
+#phone.notrans,#phone.notrans *{transition:none!important}
+.a{position:absolute}
+svg{display:block}
+/* chrome */
+.status{left:0;right:0;top:0;height:54px;z-index:20;font-size:16px;font-weight:600;color:#111}
+.status .t{position:absolute;left:52px;top:17px}
+.status .ic{position:absolute;right:30px;top:20px;display:flex;gap:6px;align-items:center}
+.hdr{left:0;right:0;top:54px;height:54px;z-index:20;border-bottom:1px solid #b9b9b9}
+.hdr .menu{position:absolute;left:18px;top:16px}
+.hdr .logo{position:absolute;left:50%;top:9px;width:90px;margin-left:-45px}
+.hdr .me{position:absolute;right:18px;top:15px}
+.nav{left:0;right:0;bottom:0;height:72px;background:#fff;z-index:20;display:flex;justify-content:space-around;padding:12px 10px 0}
+.nav div{width:70px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#222;position:relative;transition:color .3s}
+.nav div svg{stroke:currentColor}
+.nav .dot{position:absolute;top:-2px;left:22px;width:9px;height:9px;border-radius:50%;background:var(--o)}
+[data-scr="home"] .nav .n-home,[data-scr="discover"] .nav .n-disc{color:var(--p)}
+/* home */
+.homebg{inset:0;z-index:0;transition:opacity .45s;background:
+  radial-gradient(42% 26% at 18% 30%,rgba(142,128,242,.55),transparent 70%),
+  radial-gradient(44% 28% at 82% 24%,rgba(255,100,41,.45),transparent 70%),
+  radial-gradient(60% 30% at 50% 12%,rgba(231,78,145,.18),transparent 70%),var(--bg)}
+.home{left:0;right:0;top:108px;bottom:72px;z-index:5;transition:opacity .45s}
+.home h1{position:absolute;left:18px;top:70px;font-size:21px;font-weight:600;color:#111;letter-spacing:-.2px}
+.home p{position:absolute;left:18px;right:30px;top:116px;font-size:15.5px;line-height:1.75;color:#222}
+.card{position:absolute;background:rgba(247,247,247,.92);border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:16px}
+.card .arr{position:absolute;right:14px;top:14px}
+.card span{position:absolute;left:16px;bottom:16px;right:16px;line-height:1.3;color:#222}
+.c1{left:13px;top:282px;width:177px;height:254px}.c1 span{font-size:21px;font-weight:500}
+.c2{left:200px;top:282px;width:177px;height:120px}.c3{left:200px;top:418px;width:177px;height:118px}
+.c2 span,.c3 span{font-size:14px}
+[data-scr="discover"] .homebg,[data-scr="discover"] .home{opacity:0;pointer-events:none}
+/* discover */
+.disc{left:0;right:0;top:108px;bottom:72px;z-index:4;overflow:hidden;opacity:0;transition:opacity .45s}
+[data-scr="discover"] .disc{opacity:1}
+.ct{left:0;right:0;top:0;height:900px;transition:transform .7s}
+.intro{left:0;right:0;top:0;height:140px;border-radius:0 0 26px 26px;padding:28px 26px;font-size:16px;line-height:1.75;color:#333;
+  background:radial-gradient(60% 120% at 10% 90%,rgba(142,128,242,.55),transparent 70%),radial-gradient(70% 120% at 65% 10%,rgba(255,100,41,.35),transparent 70%),#f5e9ef}
+.ucard{right:12px;top:156px;width:300px;height:290px;background:#fff;border-radius:22px;padding:14px 20px;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s}
+[data-sent="1"] .ucard{opacity:1;transform:none}
+.fan{position:relative;height:160px}
+.fan img{position:absolute;width:112px;height:130px;object-fit:cover;border-radius:10px;top:14px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.fan .f1{left:0;transform:rotate(-14deg)}.fan .f3{right:0;transform:rotate(12deg)}.fan .f2{left:74px;top:8px;width:116px;height:136px;z-index:2;transform:rotate(-2deg)}
+.ucard p{font-size:15.5px;line-height:1.38;color:#333;margin-top:6px;font-weight:300}
+.blob{left:96px;top:466px;width:200px;height:150px;opacity:0;transition:opacity .4s}
+.blob i{position:absolute;inset:0;border-radius:50%;filter:blur(26px);background:radial-gradient(circle at 40% 55%,#ff9bb0 0,#f5a3d6 30%,#c6a4f0 55%,transparent 72%);animation:pulse 1.6s ease-in-out infinite alternate}
+.blob b{position:absolute;left:-60px;right:-60px;top:168px;text-align:center;font-weight:400;font-size:15px;color:#666}
+[data-loading="1"] .blob{opacity:1}
+@keyframes pulse{from{transform:scale(.82) rotate(0)}to{transform:scale(1.06) rotate(25deg)}}
+.bub{left:14px;top:458px;width:288px;padding:14px 18px;background:var(--p);color:#fff;font-size:16px;line-height:1.45;border-radius:22px 22px 22px 6px;opacity:0;transform:translateX(-20px);transition:opacity .4s,transform .5s}
+.copy{left:316px;top:470px;opacity:0;transition:opacity .4s}
+.vcard{left:12px;right:12px;top:540px;height:256px;background:#f9f9f9;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.13);opacity:0;transform:translateY(40px);transition:opacity .45s .15s,transform .6s .15s}
+[data-results="1"] .bub,[data-results="1"] .copy,[data-results="1"] .vcard{opacity:1;transform:none}
+.vcard .av{left:14px;top:14px;width:76px;height:72px;border-radius:10px;object-fit:cover}
+.vcard .nm{left:104px;top:22px;font-size:19px;color:#222}
+.pillr{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:5px 10px;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.vcard .rt{left:104px;top:52px}
+.bm{width:44px;height:44px;border-radius:50%;border:1.6px solid var(--p);display:flex;align-items:center;justify-content:center;transition:background .25s}
+.bm svg{stroke:var(--p);fill:none;transition:stroke .25s,fill .25s}
+.vcard .bm{right:14px;top:18px}
+[data-saved="1"] .vcard .bm{background:var(--p)}[data-saved="1"] .vcard .bm svg{stroke:#fff;fill:#fff}
+.row{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#333}
+.row svg{flex:none;stroke:var(--p);fill:none}
+.vcard .r1{left:16px;top:104px}.vcard .r2{left:198px;top:104px}.vcard .r3{left:16px;right:16px;top:138px;align-items:flex-start}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.4px solid var(--p);color:var(--p);border-radius:24px;font-size:16px;height:46px}
+.btn svg{stroke:var(--p);fill:none}
+.vcard .b1{left:18px;top:194px;width:160px}.vcard .b2{right:18px;top:194px;width:160px}
+/* composer */
+.up{left:14px;bottom:84px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;z-index:8;opacity:0;transition:opacity .4s}
+.cmp{left:76px;right:14px;bottom:82px;height:52px;border-radius:26px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12);z-index:8;opacity:0;transition:height .45s,border-radius .45s,opacity .4s}
+[data-scr="discover"] .up,[data-scr="discover"] .cmp{opacity:1}
+.cmp .ph{left:20px;top:15px;font-size:16px;color:#b3b3b3;transition:opacity .2s}
+.cmp .mic{right:62px;top:13px;transition:opacity .2s}
+.send{right:4px;bottom:4px;width:44px;height:44px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center}
+.cmp .th{left:14px;top:14px;display:flex;gap:8px;opacity:0;transform:scale(.9);transform-origin:left top;transition:opacity .35s .1s,transform .35s .1s}
+.cmp .th div{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden}
+.cmp .th img{width:100%;height:100%;object-fit:cover}
+.cmp .th div:after{content:"×";position:absolute;left:6px;top:0;color:#fff;font-size:22px;font-weight:300;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cmp .tx{left:16px;right:56px;top:110px;font-size:15px;line-height:1.38;color:#333;font-weight:300;opacity:0}
+.cmp .tx:after{content:"";display:inline-block;width:1.5px;height:17px;background:var(--p);margin-left:1px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+[data-cmp="open"] .cmp{height:236px;border-radius:24px}
+[data-cmp="open"] .cmp .ph,[data-cmp="open"] .cmp .mic{opacity:0}
+[data-cmp="open"] .cmp .th,[data-cmp="open"] .cmp .tx{opacity:1;transform:none}
+/* overlays */
+.dim{inset:0;background:rgba(30,20,30,.28);z-index:22;opacity:0;transition:opacity .4s;pointer-events:none}
+[data-prof="1"] .dim,[data-msg="1"] .dim{opacity:1}
+.prof{left:12px;right:12px;top:60px;bottom:72px;background:#fff;border-radius:26px 26px 0 0;z-index:23;overflow:hidden;transform:translateY(900px);transition:transform .55s}
+[data-prof="1"] .prof{transform:none}
+.prof .band{left:0;right:0;top:0;height:132px;background:radial-gradient(70% 140% at 15% 20%,rgba(142,128,242,.45),transparent 70%),radial-gradient(70% 140% at 85% 10%,rgba(255,100,41,.35),transparent 70%),#f6eef0}
+.prof .x{right:20px;top:22px}
+.prof .pav{left:24px;top:66px;width:112px;height:112px;border-radius:50%;border:5px solid #fff;object-fit:cover;background:#fff}
+.prof .pn{left:152px;top:90px;font-size:21px;color:#222}
+.prof .pr{left:152px;top:122px;font-size:16px;display:flex;align-items:center;gap:6px}
+.prof .so{left:152px;top:158px;display:flex;gap:22px}
+.prof .so svg{stroke:#777;fill:none}
+.prof .ds{left:24px;right:24px;top:196px;font-size:13.5px;line-height:1.45;color:#555}
+.prof .r1{left:24px;top:272px}.prof .r2{left:182px;top:272px}.prof .r3{left:24px;right:24px;top:304px;align-items:flex-start}
+.prof .acts{left:68px;top:356px;display:flex;gap:12px}
+.prof .acts .bm{background:var(--p)}.prof .acts .bm svg{stroke:#fff;fill:#fff}
+.prof .acts .ph2{width:44px;height:44px;border-radius:50%;border:1.6px solid var(--p);display:flex;align-items:center;justify-content:center}
+.prof .acts .ph2 svg{stroke:var(--p);fill:none}
+.prof .acts .btn{width:132px;height:44px}
+.grid{left:12px;right:12px;top:416px;bottom:-200px;overflow:hidden}
+.gin{display:grid;grid-template-columns:1fr 1fr;gap:6px;transition:transform 1.4s}
+.gin img{width:100%;border-radius:10px;display:block;object-fit:cover}
+.gin .g1{height:168px}.gin .g2{height:222px}.gin .g3{height:160px}.gin .g4{height:106px}.gin .g5{height:150px}.gin .g6{height:160px}
+[data-gs="1"] .gin{transform:translateY(-70px)}
+.msg{left:12px;right:12px;top:52px;height:520px;background:#fff;border-radius:26px;z-index:24;padding:0;transform:translateY(900px);transition:transform .55s;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+[data-msg="1"] .msg{transform:none}
+.msg .chev{left:20px;top:24px}
+.msg .tt{left:52px;top:25px;font-size:17px;color:#888}
+.msg .doc{right:100px;top:26px}
+.msg .sbtn{right:16px;top:16px;width:68px;height:36px;border-radius:18px;background:var(--p);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;gap:4px;transition:background .3s}
+[data-sentmsg="1"] .msg .sbtn{background:#5fbf7a}
+.msg .lb{left:20px;font-size:12px;color:#666}
+.msg .chip{left:78px;display:flex;align-items:center;gap:8px;border-radius:18px;padding:5px 14px 5px 5px;font-size:13.5px}
+.msg .chip img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.msg .chip i{width:26px;height:26px;border-radius:50%;background:#e8e1f8;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:var(--p);font-weight:600}
+.msg .sj{left:78px;top:164px;font-size:15px;color:#222}
+.msg .body{left:20px;right:24px;top:210px;font-size:14.5px;line-height:1.6;color:#555}
+.msg .body em{font-style:normal;color:var(--pk)}
+.msg .body ul{margin:4px 0 0 18px}
+.toast{left:50%;bottom:96px;transform:translate(-50%,16px);background:#222;color:#fff;font-size:14px;padding:11px 18px;border-radius:22px;display:flex;align-items:center;gap:8px;white-space:nowrap;z-index:26;opacity:0;transition:opacity .35s,transform .35s}
+[data-toast="1"] .toast{opacity:1;transform:translate(-50%,0)}
+/* tap + fade */
+.ripple{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,0,0,.35);z-index:30;pointer-events:none;animation:tap .55s ease-out forwards}
+@keyframes tap{0%{transform:scale(1.4);opacity:0}25%{transform:scale(1);opacity:1}70%{transform:scale(.85);opacity:1}100%{transform:scale(.85);opacity:0}}
+.fade{inset:0;background:var(--bg);z-index:40;opacity:0;pointer-events:none;transition:opacity .45s}
+.fade.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="fit"><div id="phone" data-scr="home">
+  <div class="a homebg"></div>
+  <div class="a status"><span class="t">9:41</span><span class="ic">
+    <svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#111"/></svg>
+    <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 10.5 10.3 8a3.3 3.3 0 0 0-4.6 0zM3.7 6.1a6.3 6.3 0 0 1 8.6 0l1.4-1.5a8.4 8.4 0 0 0-11.4 0zM.4 2.8a11 11 0 0 1 15.2 0L16 2.3A12 12 0 0 0 0 2.3z" fill="#111"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#111"/><rect x="23.5" y="4" width="1.8" height="4" rx="1" fill="#111" opacity=".4"/></svg></span></div>
+  <div class="a hdr">
+    <svg class="menu" width="22" height="22" viewBox="0 0 22 22" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+    <img class="logo" src="img/logo.png" alt="Inspira">
+    <svg class="me" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.3"/><path d="M5.5 18.6a7.6 7.6 0 0 1 13 0"/></svg>
+  </div>
+
+  <div class="a home">
+    <h1>Bring your vision to life.</h1>
+    <p>Share your ideas and inspiration, and I’ll match you with vendors who can bring your vision to life.</p>
+    <div class="card c1"><svg class="arr" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#8E80F2" stroke-width="2" stroke-linecap="round"><path d="M5 15 15 5M7 5h8v8"/></svg><span>Start a new vision match</span></div>
+    <div class="card c2"><svg class="arr" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#8E80F2" stroke-width="2" stroke-linecap="round"><path d="M5 15 15 5M7 5h8v8"/></svg><span>Flowers for friend’s bridal shower</span></div>
+    <div class="card c3"><svg class="arr" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#8E80F2" stroke-width="2" stroke-linecap="round"><path d="M5 15 15 5M7 5h8v8"/></svg><span>Fairy lights for birthday party</span></div>
+  </div>
+
+  <div class="a disc"><div class="a ct" id="ct">
+    <div class="a intro">Share your ideas and inspiration, and I’ll match you with vendors who can bring your vision to life</div>
+    <div class="a ucard">
+      <div class="fan"><img class="f1" src="img/inspo-1.png" alt=""><img class="f3" src="img/inspo-3.png" alt=""><img class="f2" src="img/inspo-2.png" alt=""></div>
+      <p>I want a balloon decorator for my sister’s 30th birthday. Something classy but playful, fun colors, kind of like the inspo I uploaded</p>
+    </div>
+    <div class="a blob"><i></i><b>Finding your perfect matches…</b></div>
+    <div class="a bub">Here are some decorators who match your vibe:</div>
+    <svg class="a copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+    <div class="a vcard">
+      <img class="a av" src="img/vendor.png" alt="">
+      <div class="a nm">Luxe Balloons Co</div>
+      <div class="a rt pillr"><svg width="15" height="15" viewBox="0 0 24 24" fill="#8E80F2"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>4.9</div>
+      <div class="a bm"><svg width="18" height="20" viewBox="0 0 18 20" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2h12v16l-6-4-6 4z"/></svg></div>
+      <div class="a row r1"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>NYC + Tri-State</div>
+      <div class="a row r2"><svg width="20" height="18" viewBox="0 0 26 20" stroke-width="1.8"><rect x="3" y="4" width="20" height="12" rx="2"/><circle cx="13" cy="10" r="2.6"/><path d="M1 7v11h20"/></svg>$350–$1200</div>
+      <div class="a row r3"><svg width="20" height="16" viewBox="0 0 26 18" stroke-width="1.8"><circle cx="8" cy="9" r="6" fill="#8E80F2" stroke="none" opacity=".55"/><circle cx="17" cy="9" r="6"/></svg>Experienced with bold, colorful arches for birthdays</div>
+      <div class="a btn b1"><svg width="20" height="14" viewBox="0 0 24 16" stroke-width="1.8"><path d="M1 8s4-7 11-7 11 7 11 7-4 7-11 7S1 8 1 8z"/><circle cx="12" cy="8" r="3"/></svg>View</div>
+      <div class="a btn b2"><svg width="20" height="15" viewBox="0 0 24 18" stroke-width="1.8"><rect x="1.5" y="1.5" width="21" height="15" rx="2"/><path d="m2 3 10 7 10-7"/></svg>Message</div>
+    </div>
+  </div></div>
+
+  <div class="a up"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#8E80F2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h10l6 6v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M13 18v-8M9.5 13.5 13 10l3.5 3.5"/></svg></div>
+  <div class="a cmp">
+    <div class="a ph">Type out your idea...</div>
+    <svg class="a mic" width="18" height="26" viewBox="0 0 18 26" fill="none" stroke="#8E80F2" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="1.5" width="8" height="14" rx="4"/><path d="M1.5 12a7.5 7.5 0 0 0 15 0M9 19.5v4"/></svg>
+    <div class="a th"><div><img src="img/inspo-1.png" alt=""></div><div><img src="img/inspo-2.png" alt=""></div><div><img src="img/inspo-3.png" alt=""></div></div>
+    <div class="a tx" id="tx"></div>
+    <div class="a send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3l18 9-18 9 3-9zM6 12h7"/></svg></div>
+  </div>
+
+  <div class="a dim"></div>
+  <div class="a prof">
+    <div class="a band"></div>
+    <svg class="a x" width="20" height="20" viewBox="0 0 20 20" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg>
+    <img class="a pav" src="img/vendor.png" alt="">
+    <div class="a pn">Luxe Balloons Co</div>
+    <div class="a pr"><svg width="16" height="16" viewBox="0 0 24 24" fill="#444"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>4.9</div>
+    <div class="a so"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg><svg width="12" height="18" viewBox="0 0 14 24" stroke-width="1.8"><path d="M10 2H8a4 4 0 0 0-4 4v4H1v4h3v8h4v-8h3l1-4H8V6.5A1 1 0 0 1 9 5.5h3"/></svg></div>
+    <div class="a ds">Custom balloon walls, arches, and luxury event installations. Known for vibrant colors and elegant designs that bring celebrations to life.</div>
+    <div class="a row r1"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>NYC + Tri-State</div>
+    <div class="a row r2"><svg width="20" height="18" viewBox="0 0 26 20" stroke-width="1.8"><rect x="3" y="4" width="20" height="12" rx="2"/><circle cx="13" cy="10" r="2.6"/><path d="M1 7v11h20"/></svg>$350–$1200</div>
+    <div class="a row r3"><svg width="20" height="16" viewBox="0 0 26 18" stroke-width="1.8"><circle cx="8" cy="9" r="6" fill="#8E80F2" stroke="none" opacity=".55"/><circle cx="17" cy="9" r="6"/></svg>Experienced with bold, colorful arches for birthdays</div>
+    <div class="a acts">
+      <div class="bm"><svg width="18" height="20" viewBox="0 0 18 20" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2h12v16l-6-4-6 4z"/></svg></div>
+      <div class="ph2"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div>
+      <div class="btn"><svg width="20" height="15" viewBox="0 0 24 18" stroke-width="1.8"><rect x="1.5" y="1.5" width="21" height="15" rx="2"/><path d="m2 3 10 7 10-7"/></svg>Message</div>
+    </div>
+    <div class="a grid"><div class="gin"><img class="g1" src="img/grid-1.png" alt=""><img class="g2" src="img/grid-2.png" alt=""><img class="g3" src="img/grid-3.png" alt=""><img class="g4" src="img/grid-4.png" alt=""><img class="g5" src="img/inspo-2.png" alt=""><img class="g6" src="img/inspo-1.png" alt=""></div></div>
+  </div>
+
+  <div class="a msg">
+    <svg class="a chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="m8 10.5 4 4 4-4"/></svg>
+    <div class="a tt">New Message</div>
+    <svg class="a doc" width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="#555" stroke-width="1.6"><path d="M4 2h8l5 5v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M6 12h8M6 16h6"/></svg>
+    <div class="a sbtn" id="sbtn">Send</div>
+    <div class="a lb" style="top:76px">To</div>
+    <div class="a chip" style="top:66px;background:#E3F4F1"><img src="img/vendor.png" alt="">Luxe Balloons</div>
+    <div class="a lb" style="top:124px">From</div>
+    <div class="a chip" style="top:114px;background:#f2f2f2"><i>A</i>alex@email.com</div>
+    <div class="a lb" style="top:168px">Subject</div>
+    <div class="a sj">Balloon arch inquiry</div>
+    <div class="a body">Hi Luxe Balloons,<br><br>I’m planning an event on <em>[Event Date]</em> in <em>[City/Area]</em> and loved the balloon installations in your portfolio. I’d love to know if you’re available for my event and to get a quote for a setup that matches my vision.<br><br>Here are a few details:<ul><li>Event type: Birthday</li><li>Venue: <em>[Venue Name or “indoor/outdoor”]</em></li></ul></div>
+  </div>
+  <div class="a toast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7ee09a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Message sent to Luxe Balloons</div>
+
+  <div class="a nav">
+    <div class="n-home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+    <div class="n-disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="7" width="18" height="12" rx="6"/><path d="M12 7V4"/><circle cx="9" cy="13" r=".8"/><circle cx="15" cy="13" r=".8"/></svg>Discover</div>
+    <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Shortlist</div>
+    <div><span class="dot"></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>Messages</div>
+  </div>
+  <div class="a fade" id="fade"></div>
+</div></div>
+<script>
+(()=>{
+const LOOP=/[?&]loop/.test(location.search);
+if(LOOP)document.documentElement.classList.add('loop');
+const ph=document.getElementById('phone'),ct=document.getElementById('ct'),tx=document.getElementById('tx'),sbtn=document.getElementById('sbtn'),fade=document.getElementById('fade');
+const PROMPT='I want a balloon decorator for my sister’s 30th birthday. Something classy but playful, fun colors, kind of like the inspo I uploaded';
+const BASE={scr:'home',cmp:'closed',sent:'0',loading:'0',results:'0',saved:'0',prof:'0',gs:'0',msg:'0',sentmsg:'0',toast:'0'};
+let timers=[],typer=null;
+const set=o=>{for(const k in o)ph.dataset[k]=o[k]};
+const scroll=y=>{ct.style.transform='translateY('+(-y)+'px)'};
+function tap(x,y){const r=document.createElement('div');r.className='ripple';r.style.left=x+'px';r.style.top=y+'px';ph.appendChild(r);setTimeout(()=>r.remove(),600)}
+function type(){let i=0;tx.textContent='';clearInterval(typer);typer=setInterval(()=>{i+=2;tx.textContent=PROMPT.slice(0,i);if(i>=PROMPT.length)clearInterval(typer)},38)}
+function reset(){
+  ph.classList.add('notrans');set(BASE);scroll(0);tx.textContent='';sbtn.textContent='Send';clearInterval(typer);
+  void ph.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>ph.classList.remove('notrans')));
+}
+const STEPS=[
+  [1100,()=>tap(100,500)],
+  [1350,()=>set({scr:'discover'})],
+  [2200,()=>tap(40,742)],
+  [2450,()=>set({cmp:'open'})],
+  [2900,type],
+  [5800,()=>tap(349,744)],
+  [6050,()=>{set({cmp:'closed',sent:'1',loading:'1'});tx.textContent='';scroll(140)}],
+  [8300,()=>{set({loading:'0',results:'1'});scroll(210)}],
+  [9700,()=>tap(345,478)],
+  [9900,()=>set({saved:'1'})],
+  [10800,()=>tap(110,657)],
+  [11050,()=>set({prof:'1'})],
+  [11900,()=>set({gs:'1'})],
+  [13300,()=>tap(258,438)],
+  [13550,()=>set({msg:'1'})],
+  [15400,()=>tap(331,86)],
+  [15600,()=>{set({sentmsg:'1'});sbtn.textContent='Sent'}],
+  [16200,()=>set({msg:'0',prof:'0',toast:'1'})],
+  [18200,()=>fade.classList.add('on')],
+  [18700,()=>{reset();fade.classList.remove('on')}],
+];
+const END=19000;
+function run(){timers.forEach(clearTimeout);timers=STEPS.map(([t,f])=>setTimeout(f,t));timers.push(setTimeout(run,END))}
+function fit(){const pad=LOOP?0:32,s=Math.min(1,(innerHeight-pad)/866,(innerWidth-pad)/407);document.getElementById('fit').style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();reset();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+  ph.classList.add('notrans');set({scr:'discover',sent:'1',results:'1',saved:'1'});scroll(210);
+}else run();
+window.__demo={set,scroll,reset,tap,steps:STEPS};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Ayo Odubola</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/meta/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/meta/icon-512.png">
+<link rel="apple-touch-icon" href="img/meta/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ayo Odubola">
+<meta property="og:title" content="About · Ayo Odubola">
+<meta property="og:description" content="A designer who thrives in the in-betweens. Seven years of product management, a life across Nigeria, the UK and the US, and a craft focus on products that feel easy to use.">
+<meta property="og:url" content="https://ayoodubola.com/about.html">
+<meta property="og:image" content="https://ayoodubola.com/img/meta/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A designer who thrives in the in-betweens. Seven years of product management, a life across Nigeria, the UK and the US, and a craft focus on products that feel easy to use.">
+<link rel="stylesheet" href="case-studies/case-study.css">
+<style>
+.about-photo{width:100%;height:100%;max-height:440px;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+.fh-shots.solo{display:block;padding:0;background:transparent}
+.about-cap{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--pk);max-width:none!important}
+.about-links{display:flex;gap:30px;justify-content:center;margin-top:26px}
+.next .about-links a{font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:500;letter-spacing:0;border-bottom:1px solid var(--cr);padding-bottom:1px}
+.copy-btn{display:inline-block;font-family:'Instrument Sans',sans-serif;font-size:19px;font-weight:500;color:var(--cr);border-bottom:1.5px solid var(--cr);padding-bottom:1px;cursor:pointer;margin-top:6px}
+.copy-btn:hover,.copy-btn:focus-visible{background:#C8F23B;color:var(--bd);border-color:#C8F23B;outline:none}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(79,31,58,.2)}
+.skills h3{font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+.skills p{font-size:15px;line-height:1.6;margin:0}
+@media(max-width:860px){.skills{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="lg" href="index.html" aria-label="Ayo Odubola, home"><span class="logo" role="img" aria-label="ao"></span></a>
+  <nav class="nv2" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#playground">Playground</a><a href="about.html">About</a><a class="keep" href="index.html#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="file-hero">
+  <div class="paper bg">
+    <div class="fh-grid">
+      <div>
+        <h1>A designer who thrives in <em>the in-betweens</em></h1>
+        <p class="lede">Seven years in product management, a life split across Nigeria, the UK and the US, and a habit of designing and building the thing myself.</p>
+      </div>
+      <div class="fh-shots solo">
+        <img class="about-photo" src="https://images.squarespace-cdn.com/content/v1/67fac622f361110bc2d88bb7/2a61f35d-5a49-4fc7-bc10-b3e4bdcd9cdf/IMG_8800+3.jpeg" alt="Ayo Odubola">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap">
+    <h2>I’m the user’s voice in the room</h2>
+    <p>My favorite part of product management is working out what’s actually bothering users, the thing they can’t quite put into words, and then saying it out loud in a room full of engineers. I’m also good at making complicated things simple, for users and for my team.</p>
+    <p>I’ve always been the creative one. Wireframes became my favorite way to get a room to a decision, because it’s hard to argue in circles about something that’s right there on the screen. I also notice bad UX everywhere, and I say so, usually unprompted. Eventually I realized you don’t complain about something this much unless you care about it. So now I design and build too.</p>
+
+
+    <div class="skills">
+      <div><h3>Design</h3><p>Flows &amp; information architecture · Wireframes &amp; prototypes · Interaction &amp; visual design · Usability testing · Accessibility</p></div>
+      <div><h3>Product</h3><p>Discovery &amp; user research · Roadmaps &amp; prioritization · Writing requirements engineers actually read · Getting stakeholders to agree · Shipping</p></div>
+      <div><h3>Tools</h3><p>Figma · FigJam · Lucidchart · Claude Code · Jira · Miro · Notion</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="next">
+  <p>Interested in collaborating? I’d love to hear from you.</p>
+  <span class="copy-btn" role="button" tabindex="0" data-copy="aodubola@gmail.com">Copy email</span>
+  <div class="about-links"><a href="https://www.linkedin.com/in/ayomide-odubola/" target="_blank" rel="noopener">LinkedIn</a><a href="resume/Ayomide-Odubola-Resume.pdf">Resume</a></div>
+</aside>
+<div class="strip"><span>© 2026 Ayo Odubola</span><span>Built with Claude Code</span></div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  function go(){var t=b.getAttribute('data-copy'),o=b.dataset.label||(b.dataset.label=b.textContent);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()});
+    b.textContent='Copied!';setTimeout(function(){b.textContent=o},1800)}
+  b.addEventListener('click',go);
+  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+</script>
+</body>
+</html>

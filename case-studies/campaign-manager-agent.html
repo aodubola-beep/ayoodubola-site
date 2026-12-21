@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplifying campaign creation with an AI agent in Slack · Ayo Odubola</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../img/meta/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../img/meta/icon-512.png">
+<link rel="apple-touch-icon" href="../img/meta/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ayo Odubola">
+<meta property="og:title" content="Simplifying campaign creation with an AI agent in Slack · Ayo Odubola">
+<meta property="og:description" content="Creating a Salesforce campaign meant manually filling out 35+ fields. I designed how an AI agent in Slack behaves and talks, so the same task takes a short conversation instead.">
+<meta property="og:url" content="https://ayoodubola.com/case-studies/campaign-manager-agent.html">
+<meta property="og:image" content="https://ayoodubola.com/img/meta/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Creating a Salesforce campaign meant manually filling out 35+ fields. I designed how an AI agent in Slack behaves and talks, so the same task takes a short conversation instead.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="case-study.css?v=hw88">
+<link rel="stylesheet" href="cma-figures.css?v=7">
+<style>/* CMA: smaller headings and a faint divider between Context and Discovery */
+.sec .wrap>h2,.sec .wrap>h2.big{font-size:clamp(22px,2vw,28px);line-height:1.15}
+#context.sec{padding-bottom:40px}
+#autonomy.sec{padding-top:40px;padding-bottom:44px;border-top:0}
+#autonomy .wrap::before{content:"";position:absolute;left:40px;right:40px;top:-40px;height:1px;background:rgba(79,31,58,.14)}
+@media (max-width:860px){#autonomy .wrap::before{left:20px;right:20px}}
+.sec.sand+.sec.sand:not(#autonomy) .wrap::before{content:"";position:absolute;left:40px;right:40px;top:-56px;height:1px;background:rgba(79,31,58,.14)}
+@media (max-width:860px){.sec.sand+.sec.sand:not(#autonomy) .wrap::before{left:20px;right:20px}}
+.pps{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:20px}
+.pp .pn{position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;margin-bottom:10px}
+.pp .pn svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#4F1F3A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pp .pn b{font-family:'Mansalva','Caveat',cursive;font-size:22px;font-weight:600;color:#4F1F3A;line-height:1}
+.pp p{margin:0!important}
+@media(max-width:700px){.pps{grid-template-columns:1fr}}
+.pb,.cf .pb{position:relative;display:inline-flex!important;width:28px;height:28px;margin:0 0 0 6px!important;align-items:center;justify-content:center;vertical-align:middle;margin:0 2px}
+.pb svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#4F1F3A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pb i{font-family:'Caveat',cursive;font-style:normal;font-size:22px;font-weight:600;color:#4F1F3A;line-height:1}
+.cf-keyh{margin:18px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#4F1F3A;opacity:.7}
+.cf-keys{margin-top:10px!important;padding-top:12px;border-top:1px solid rgba(79,31,58,.18);gap:10px!important}
+.hn{position:absolute;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center}
+.cf .hn .hc{position:absolute;inset:0;width:100%!important;height:100%!important;fill:#fff;stroke:#4F1F3A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hn b,.cf-slack .hn b{position:relative;font-family:'Mansalva','Caveat',cursive!important;font-size:21px;font-weight:400;color:#4F1F3A;line-height:1}
+.hn.hn-l{position:relative;flex:none}.hn.hn-l .hc{fill:none}
+.cf .ha{width:46px!important;height:20px!important;max-width:46px!important;flex:none;fill:none;stroke:#4F1F3A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:5px 8px 0 4px}
+.cf-keys li{align-items:flex-start!important}
+.cf-keys{border-top:0!important;padding-top:0!important;margin-top:16px!important}
+.cf-keys{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;font-size:15px;line-height:1.4}
+.cf-keys li{display:flex;gap:12px;align-items:center}
+.cf-keys li>span:last-child{font-family:'Instrument Sans',sans-serif}
+.cf-keys b{font-weight:600}
+.cf-slack,.cf-slack p,.cf-slack .cf-tr,.cf-slack b,.cf-slack span{font-family:"Lato","Helvetica Neue",Arial,sans-serif}
+.cf-slack,.cf-slack p,.cf-slack li{font-size:12.5px;line-height:1.4}
+.cf-slack .cf-mc>b{font-size:12.5px}.cf-slack .cf-chip{font-size:11px}
+.cf-slack .cf-tr{font-size:11.5px}.cf-slack .cf-tr.h{font-size:11px}.cf-slack .cf-pg{font-size:11px}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="lg" href="../index.html" aria-label="Ayo Odubola, home"><span class="logo" role="img" aria-label="ao"></span></a>
+  <nav class="nv2" aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../about.html">About</a><a class="keep" href="../index.html#contact">Contact</a></nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="file-hero hw">
+  <div class="paper bg">
+    <span class="ftab" style="left:20px">Campaign Manager Agent</span>
+    <p class="eyebrow">Campaign Manager Agent</p>
+    <h1>Simplifying campaign creation with <em>an AI agent in Slack</em></h1>
+    <p class="lede">For marketers at Salesforce <span class="lg"><img src="img/logos/salesforce.png" alt=""></span>, creating a campaign meant manually filling out 35+ fields in our Salesforce CRM. I designed how an AI agent in Slack <span class="lg lg-slack"><img src="img/logos/slack.png" alt=""></span> behaves and talks, so the same task takes a short conversation instead.</p>
+
+    <div class="hw-demo">
+      <iframe src="cma-animation-demo.html?mode=hero&part=seq" title="Animated demo: filling in the 36-field campaign form by hand, then creating the same campaign in a short Slack conversation and the finished record" loading="lazy"></iframe>
+    </div>
+
+    <div class="hw-info">
+      <div class="hw-impact">
+        <h2 class="hw-h">Impact</h2>
+        <div class="stats fh-stats">
+          <div class="stat"><b>~80%</b><span>less time spent creating a campaign</span></div>
+          <div class="stat"><b>~1,500</b><span>campaigns created via the agent in 4 months</span></div>
+          <div class="stat"><b>128</b><span>hours saved vs. manually, by Oct 2026</span></div>
+        </div>
+      </div>
+      <dl class="meta hw-facts">
+        <div class="f-role"><dt>Role</dt><dd>Product manager and designer. Owned the agent’s experience</dd></div>
+        <div class="f-focus"><dt>Focus</dt><dd>AI agent design | Conversation design</dd></div>
+        <div class="f-tools"><dt>Tools</dt><dd>Claude Code</dd></div>
+        <div class="f-team"><dt>Worked with</dt><dd>Engineers, Campaign Ops</dd></div>
+        <div class="f-status"><dt>Status</dt><dd>Live for all marketers since October 2026</dd></div>
+      </dl>
+      <a class="btn" href="cma-animation-demo.html" target="_blank" rel="noopener">Watch the demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTEXT ============ -->
+<section class="sec sand" id="context">
+  <div class="wrap">
+    <span class="label">Context</span>
+    <h2 class="big">Setting up a Salesforce campaign meant manually filling out 35+ fields</h2>
+    <p>Creating a campaign in Salesforce’s internal CRM meant filling out 35+ fields by hand. One marketer called it <strong>a 20-minute process</strong>, and every team did it a little differently. Dependency rules and new page layouts saved <strong>only about 10% of the time</strong>.</p>
+    <p>The business direction was for <strong>Slack to become our system of work</strong>, so our answer was an agent that creates the campaign from a Slack conversation. It had to work entirely inside Slack, with <strong>no screens of our own</strong>, and within Salesforce’s campaign creation rules.</p>
+  </div>
+</section>
+
+<!-- ============ DECISION 01 ============ -->
+<section class="sec sand" id="autonomy">
+  <div class="wrap">
+    <span class="label">Discovery</span>
+    <h2>Every team creates campaigns differently, so one flow wouldn’t fit everyone</h2>
+    <p>I ran discovery calls with <strong>about 10 marketing teams</strong> to see how they actually create campaigns. Two pain points kept coming up.</p>
+    <div class="pps">
+      <div class="pp"><span class="pn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>1</b></span><p><strong>It takes too long.</strong> Creating one campaign took about 20 minutes, mostly retyping the same values.</p></div>
+      <div class="pp"><span class="pn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>2</b></span><p><strong>No shared process.</strong> Every team did it differently, and plenty had never written theirs down.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="field-sorting">
+  <div class="wrap">
+    <span class="label">Solution</span>
+    <h2>The agent handles most fields. Marketers only fill the gaps.</h2>
+    <p>Having teams paste all 35+ values into Slack would only have moved the typing, so each pain point got its own fix.</p>
+    <div class="pps">
+      <div class="pp"><span class="pn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>1</b></span><p><strong>The agent fills in what it can.</strong> It works out or remembers most fields, and asks the marketer only for what it can’t know.</p></div>
+      <div class="pp"><span class="pn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>2</b></span><p><strong>One skill per team.</strong> Each team gets its own skill: a version of the agent set up for how that team creates campaigns. One agent, many skills, instead of one flow for everyone.</p></div>
+    </div>
+    <p style="margin-top:28px"><strong>Behind fix 1.</strong> To make it work, we sorted every field into three categories. Discovery added the derivable one: some fields can be worked out from others, like a country from a city.</p>
+    <div class="cf cf-t3"><div><b>Static</b><span class="d">Always the same for a team’s campaigns.</span><span class="eg"><em>Campaign Objective</em>Consideration</span><span class="do">Agent fills it in</span></div><div><b>Derivable</b><span class="d">Can be worked out from another field.</span><span class="eg"><em>City → Country, Sub-Region, Region</em>Austin → United States, NA</span><span class="do">Agent works it out</span></div><div><b>Variable</b><span class="d">Changes every campaign. Only the user knows it.</span><span class="eg"><em>Product Line</em>The user tells it</span><span class="do ask">Agent asks the user</span></div></div>
+    <p style="font-size:14px;opacity:.7;margin-top:-12px">Most of the 35+ fields were static or derivable. Only a handful were variable.</p>
+
+    <p>So the agent’s first message asks for the variable fields and nothing else. For an events team, that’s nine answers instead of 35+ fields.</p>
+    <figure class="cf" role="img" aria-label="The agent's first reply: it asks whether you're creating, cloning or editing, then lists the nine details it needs" style="margin:28px 0"><div class="cf-slack">
+<div class="cf-m"><div class="cf-av u"></div><div class="cf-mc"><b>Maya Chen<i>4:08 PM</i></b><p>Hi, I’d like to create an executive dinner campaign</p></div></div>
+<div class="cf-m"><div class="cf-av"></div><div class="cf-mc"><b>Campaign Agent<i>4:08 PM</i></b><p>Are you creating a new event, or cloning or editing an existing campaign?</p><p>If you’re creating, here’s what I need:</p><ul><li><b>Start date</b> and <b>end date</b></li><li><b>City</b></li><li><b>Series</b>, e.g. Dinner Series, Summit Series</li><li><b>Event title</b>, if there’s a distinct one</li><li><b>Venue</b> (or say “none”)</li><li><b>Partner</b> (or say “none”)</li><li><b>Nomination only?</b> yes or no</li><li><b>Using an RSVP tool?</b> yes or no</li></ul><p>To clone or edit, tell me which campaign and what should differ.</p></div></div>
+</div><p class="cf-cap">Recreated with example data.</p></figure>
+
+    <p>With the agent filling in this much, the marketer needs a way to check its work, since a wrong value in the CRM might not surface until a report looks off weeks later. So nothing is saved until they see what’s about to be created and reply “create it.” Showing every field got skipped, so the table shows about 20: everything the agent worked out, plus what feeds reporting and Marketing Driven Pipeline (MDP). It adds one step, but that beats a wrong value in the CRM.</p>
+    <figure class="cf ann" role="img" aria-label="The final confirmation message, annotated" style="margin:28px 0"><div class="cf-slack">
+<div class="cf-m"><div class="cf-av"></div><div class="cf-mc"><b>Campaign Agent<i>4:10 PM</i></b><div class="cf-chip">⚙ Searched existing campaigns ›</div><p>All values resolved. Here’s the campaign for confirmation.</p><div class="cf-tb"><div class="cf-tbb cf-rel"><span class="hn" style="top:4px;right:4px"><svg class="hc" viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>a</b></span><div class="cf-tr h"><span>Field</span><span>Value</span></div><div class="cf-tbd"><div class="cf-tr"><span>Campaign Name</span><span>03/09 Northwind Dinner Austin</span></div><div class="cf-tr"><span>Executing Team</span><span>Field Marketing</span></div><div class="cf-tr"><span>Start Date</span><span>2027-03-09</span></div><div class="cf-tr"><span>Fiscal Year / Quarter</span><span>FY27 · Q1</span></div><div class="cf-tr"><span>Region</span><span>NA</span></div></div><div class="cf-pg"><span>‹</span><b>1</b><span>2</span><span>3</span><span>4</span><span>5</span><span>›</span></div></div></div><p class="cf-rel" style="padding-right:30px">Does everything look correct? Reply “create it” to create the campaign. <span class="hn" style="top:-4px;right:0"><svg class="hc" viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>b</b></span></p></div></div></div>
+<ul class="cf-keys"><li><span class="hn hn-l"><svg class="hc" viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>a</b></span><span><b>Paging.</b> Five rows at a time, so the table stays short.</span></li><li><span class="hn hn-l"><svg class="hc" viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>b</b></span><span><b>Explicit “create it”.</b> Nothing is saved until the marketer replies.</span></li></ul></figure>
+    <p><strong>Behind fix 2.</strong> One agent engine does the shared work: it asks, works out fields, confirms and creates. Each team’s skill holds only what’s specific to them, built from the field mapping template they fill in once to get onboarded. A new team means a new skill, not a new agent.</p>
+  </div>
+</section>
+
+
+
+<!-- ============ FIRST VERSION ============ -->
+<section class="sec sand" id="first-version">
+  <div class="wrap">
+    <span class="label">Testing</span>
+    <h2>We tested the first version. Two problems showed up.</h2>
+    <p>We put the first version through UAT. It had no one clear task flow, and two problems showed up.</p>
+    <div class="pps">
+      <div class="pp"><span class="pn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>1</b></span><p><strong>It narrated its own process.</strong> The agent talked through every step out loud. Users found it confusing, didn’t know what it meant, and wondered if it signalled a problem.</p></div>
+      <div class="pp"><span class="pn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 5C13 4 4 13 5 25c1 12 11 19 22 18 11-1 17-10 16-20C42 12 33 4 22 7"/></svg><b>2</b></span><p><strong>It improvised when something went wrong.</strong> Each error found a different way out, so recovery was unpredictable.</p></div>
+    </div>
+    <p style="margin-top:28px">Both came from the agent doing what it could, not what the marketer needed. The next two sections fix one problem each.</p>
+  </div>
+</section>
+
+<!-- ============ DECISION 03 ============ -->
+<section class="sec sand" id="cognitive-load">
+  <div class="wrap">
+    <span class="label">Fix 1 · What it says</span>
+    <h2>Banning words didn’t work. Banning a moment did.</h2>
+    <p>The agent narrated every step of its process, out loud:</p>
+    <div class="grid2">
+      <blockquote class="quote" style="margin:0">“Let me pull picklist values.”</blockquote>
+      <blockquote class="quote" style="margin:0">“I couldn’t find xyz, let me check the backup spreadsheet.”</blockquote>
+    </div>
+    <p>That was more to read before the one thing people wanted to know: <em>was my campaign created?</em></p>
+    <figure class="cf" role="img" aria-label="A Slack thread where the agent narrates its own process, with the narration highlighted" style="margin:28px 0"><div class="cf-slack"><div class="cf-m"><div class="cf-av"></div><div class="cf-mc"><b>Campaign Agent<i>4:10 PM</i></b><div class="cf-chip">⚙ Retrieved and analyzed picklist data ›</div><p><span class="cf-hl">I need to pull the describe schema to validate the picklist values before writing. Let me do that now silently.</span></p></div></div><div class="cf-m"><div class="cf-av"></div><div class="cf-mc"><b>Campaign Agent<i>4:11 PM</i></b><div class="cf-chip">⚙ Analyzed content to create something new ›</div><p><span class="cf-hl">The picklist queries returned empty, so I’m using the backup spreadsheet to resolve values.</span></p><p><span class="cf-hl">The Product Line “Platform” has a blank Product Area in the sheet (merged cell pattern). Let me look it up in the mapping sheet.</span></p><p><span class="cf-hl">Now I need to derive the Product Area from the <span class="cf-code">Product__c</span> dependency. Let me check the ValidFor relationship.</span></p><p>All values resolved. Here’s the campaign for confirmation.</p></div></div></div><p class="cf-cap">Recreated with example data. Highlighted: everything the user never needed to read.</p></figure>
+    <p><strong>The decision.</strong> I banned the specific phrases. It complied, then got creative: <em>“The picklist query returned empty.”</em> Same leak, different words.</p>
+    <p>So instead of banning words, I banned a <mark>moment</mark>. There are two windows where the agent says nothing, in any wording: while it processes before the table, and between the user’s “yes” and the final write. It never names anything behind the scenes (spreadsheets, field names, schema). Right before the table, it gets one status line:</p>
+    <p class="hmw">“All values resolved. Here’s the campaign for confirmation.”</p>
+    <p>That’s the difference between telling the user where things stand and narrating the process behind it. <strong>You can’t list every phrase to avoid, but you can control when the agent is allowed to speak.</strong></p>
+    <figure class="cf" role="img" aria-label="Timeline: you ask, agent processes, table, you confirm, agent writes, success. The processing and writing steps are quiet windows." style="margin:28px 0"><div class="cf-slack" style="padding:12px 14px"><svg viewBox="0 0 885 190">
+<rect x="150" y="30" width="150" height="140" rx="12" fill="#C8F23B" opacity=".45"/><rect x="590" y="30" width="150" height="140" rx="12" fill="#C8F23B" opacity=".45"/>
+<text x="225" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#4F1F3A" letter-spacing="1.2">QUIET WINDOW</text><text x="665" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#4F1F3A" letter-spacing="1.2">QUIET WINDOW</text>
+<line x1="80" y1="100" x2="805" y2="100" stroke="#4F1F3A" stroke-width="2"/><circle cx="80" cy="100" r="9" fill="#4F1F3A"/><text x="80" y="138" text-anchor="middle" font-size="13" fill="#4F1F3A" font-weight="600">You ask</text><text x="80" y="156" text-anchor="middle" font-size="11" fill="#6B3350" opacity=".8">You</text><circle cx="225" cy="100" r="9" fill="#D4A3D9"/><text x="225" y="138" text-anchor="middle" font-size="13" fill="#4F1F3A" font-weight="600">Agent processes</text><text x="225" y="156" text-anchor="middle" font-size="11" fill="#6B3350" opacity=".8">Agent</text><circle cx="370" cy="100" r="9" fill="#D4A3D9"/><text x="370" y="138" text-anchor="middle" font-size="13" fill="#4F1F3A" font-weight="600">Table</text><text x="370" y="156" text-anchor="middle" font-size="11" fill="#6B3350" opacity=".8">Agent</text><circle cx="515" cy="100" r="9" fill="#4F1F3A"/><text x="515" y="138" text-anchor="middle" font-size="13" fill="#4F1F3A" font-weight="600">You confirm</text><text x="515" y="156" text-anchor="middle" font-size="11" fill="#6B3350" opacity=".8">You</text><circle cx="660" cy="100" r="9" fill="#D4A3D9"/><text x="660" y="138" text-anchor="middle" font-size="13" fill="#4F1F3A" font-weight="600">Agent writes</text><text x="660" y="156" text-anchor="middle" font-size="11" fill="#6B3350" opacity=".8">Agent</text><circle cx="805" cy="100" r="9" fill="#D4A3D9"/><text x="805" y="138" text-anchor="middle" font-size="13" fill="#4F1F3A" font-weight="600">Success</text><text x="805" y="156" text-anchor="middle" font-size="11" fill="#6B3350" opacity=".8">Agent</text>
+<text x="225" y="82" text-anchor="middle" font-size="12" fill="#4F1F3A">no words, any wording</text><text x="665" y="82" text-anchor="middle" font-size="12" fill="#4F1F3A">no words, any wording</text>
+<text x="370" y="82" text-anchor="middle" font-size="12" fill="#4F1F3A">one status line</text>
+</svg></div></figure>
+  </div>
+</section>
+
+<!-- ============ DECISION 04 ============ -->
+<section class="sec sand" id="predictability">
+  <div class="wrap">
+    <span class="label">Fix 2 · How it recovers</span>
+    <h2>One straight path, and one detour for errors</h2>
+    <p>I mapped every way a conversation could go. It was messier than anyone expected, and most of those paths were the agent improvising. I cut it to four things the agent can ever show the user:</p>
+    <ul>
+      <li>A prompt asking for the user’s details</li>
+      <li>The confirmation table</li>
+      <li>A one-line error, only if something’s actually wrong</li>
+      <li>The success message</li>
+    </ul>
+    <p>One straight path, with the error as the only detour. I also closed a gap where a completeness check ran at the start of a step but not right before the table, which let extra paths creep back in.</p>
+    <div class="cf-pair" style="margin:28px 0"><figure class="cf" role="img" aria-label="The messy map: restarts, skipped checks and loops" style="margin:0"><div class="cf-slack" style="padding:10px"><svg viewBox="0 0 420 300">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4F1F3A"/></marker><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b3261e"/></marker></defs>
+<rect x="20" y="32" width="100" height="34" rx="8" fill="#fff" stroke="#4F1F3A" stroke-width="1.5"/><text x="70" y="54" text-anchor="middle" font-size="12" fill="#4F1F3A">Ask</text><rect x="20" y="100" width="100" height="34" rx="8" fill="#fff" stroke="#4F1F3A" stroke-width="1.5"/><text x="70" y="122" text-anchor="middle" font-size="12" fill="#4F1F3A">Collect fields</text><rect x="20" y="184" width="180" height="34" rx="8" fill="#fff" stroke="#4F1F3A" stroke-width="1.5"/><text x="110" y="206" text-anchor="middle" font-size="12" fill="#4F1F3A">Check values</text><rect x="270" y="100" width="120" height="34" rx="8" fill="#fff" stroke="#4F1F3A" stroke-width="1.5"/><text x="330" y="122" text-anchor="middle" font-size="12" fill="#4F1F3A">Table</text><rect x="270" y="190" width="120" height="34" rx="8" fill="#fff" stroke="#4F1F3A" stroke-width="1.5"/><text x="330" y="212" text-anchor="middle" font-size="12" fill="#4F1F3A">Write</text>
+<path d="M70 66 L70 100" stroke="#4F1F3A" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+<path d="M70 134 L70 184" stroke="#4F1F3A" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+<path d="M200 201 C 230 201, 240 130, 270 124" stroke="#4F1F3A" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+<path d="M330 134 L330 190" stroke="#4F1F3A" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+<path d="M120 112 C 170 90, 220 90, 270 108" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar2)" fill="none"/>
+<path d="M20 201 C -5 201, -5 60, 20 52" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar2)" fill="none"/>
+<path d="M120 126 C 150 150, 150 175, 120 184" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar2)" fill="none"/>
+<path d="M330 224 C 330 285, 70 285, 70 224" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar2)" fill="none"/>
+<text x="170" y="86" font-size="11" fill="#b3261e">skips the check</text><text x="152" y="160" font-size="11" fill="#b3261e">loops</text><text x="140" y="280" font-size="11" fill="#b3261e">restarts from scratch</text>
+</svg></div><p class="cf-cap">Every error found a different way out. (Redrawn.)</p></figure><figure class="cf" role="img" aria-label="The clean path: prompt, table, success, with one small error branch" style="margin:0"><div class="cf-slack" style="padding:10px"><svg viewBox="0 0 420 300">
+<defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4F1F3A"/></marker></defs>
+<rect x="20" y="36" width="180" height="34" rx="8" fill="#D4A3D9" stroke="#4F1F3A" stroke-width="1.5"/><text x="110" y="58" text-anchor="middle" font-size="12" fill="#4F1F3A">1  Prompt for details</text><rect x="20" y="102" width="180" height="34" rx="8" fill="#D4A3D9" stroke="#4F1F3A" stroke-width="1.5"/><text x="110" y="124" text-anchor="middle" font-size="12" fill="#4F1F3A">2  Confirmation table</text><rect x="20" y="168" width="180" height="34" rx="8" fill="#C8F23B" stroke="#4F1F3A" stroke-width="1.5"/><text x="110" y="190" text-anchor="middle" font-size="12" fill="#4F1F3A">3  Success message</text><rect x="250" y="102" width="120" height="34" rx="8" fill="#fff" stroke="#4F1F3A" stroke-width="1.5"/><text x="310" y="124" text-anchor="middle" font-size="12" fill="#4F1F3A">4  One-line error</text>
+<path d="M110 70 L110 102" stroke="#4F1F3A" stroke-width="1.5" marker-end="url(#ar3)"/>
+<path d="M110 136 L110 168" stroke="#4F1F3A" stroke-width="1.5" marker-end="url(#ar3)"/>
+<path d="M200 119 L250 119" stroke="#4F1F3A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
+<path d="M310 102 L310 53 L200 53" stroke="#4F1F3A" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ar3)"/>
+<text x="318" y="82" font-size="11" fill="#4F1F3A">fix, then back</text>
+<text x="110" y="240" text-anchor="middle" font-size="12" fill="#4F1F3A" opacity=".8">Four things the agent can ever show the user</text>
+</svg></div><p class="cf-cap">One straight path. The error is the only detour.</p></figure></div>
+    <p><strong>With an agent, if you don’t define the road, it builds a new one every time.</strong></p>
+  </div>
+</section>
+
+<!-- ============ HOW I WORKED ============ -->
+<section class="sec sand" id="how-i-worked">
+  <div class="wrap">
+    <span class="label">How I worked</span>
+    <h2>Being annoyingly exact</h2>
+    <p>Early on, my feedback to the devs sounded like “it’s leaking backend info” or “it feels repetitive.” Accurate, but it doesn’t say what to build instead. A side project, a trading scanner called Scanr, taught me a better habit: say exactly what’s happening, exactly what should happen instead, and change one thing at a time. Here, it turned about two weeks of back-and-forth into <strong>one focused session</strong>.</p>
+    <p>To be clear, <strong>the dev team built most of what makes this work.</strong> My part was the layer that makes it feel easy to use.</p>
+  </div>
+</section>
+
+<!-- ============ WHERE IT STANDS ============ -->
+<section class="sec tint" id="landed">
+  <div class="wrap">
+    <span class="label">Impact</span>
+    <h2>Open to every marketer</h2>
+    <p>We went from a pilot in July to open-to-everyone in October. In its first four months the agent handled <strong>about 1,500 campaigns</strong>, saving about <strong>128 hours</strong> and cutting creation time about <strong>80%</strong> by pilot users’ own estimates.</p>
+    <blockquote class="quote" style="margin:24px 0">“The Campaign Manager Agent turned a 20-minute, manual process into a 4-minute chat.”<br><span style="font-family:'Instrument Sans',sans-serif;font-size:14px">Pilot user, Digital Strategy</span></blockquote>
+    <p>As more teams joined, setting each up by hand became the bottleneck, so I proposed a self-serve flow in Slack where teams define their own rules without breaking the shared ones. My team and the engineers built it with me.</p>
+    <p><strong>What I learned.</strong> There’s no set way to build with AI agents yet, so a lot of this we learned as we went. The quiet windows, the single path and the confirmation step all came from watching the agent get it wrong first.</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ NEXT CASE STUDY ============ -->
+<aside class="next">
+  <p>Next case study</p>
+  <a href="inspira.html">Inspira: AI vendor matching →</a>
+</aside>
+<div class="strip"><span>© 2026 Ayo Odubola</span><span>Built with Claude Code</span></div>
+
+<script>
+(function(){var fs=[].slice.call(document.querySelectorAll('.hw-demo iframe'));if(!fs.length||!('IntersectionObserver' in window))return;
+var loaded=0,seen=false;function fire(){if(loaded===fs.length&&seen)fs.forEach(function(f){f.contentWindow.postMessage('cma-play','*')})}
+fs.forEach(function(f){f.addEventListener('load',function(){loaded++;fire()})});
+new IntersectionObserver(function(e,io){if(e[0].isIntersecting){seen=true;fire();io.disconnect()}},{threshold:.5}).observe(document.querySelector('.hw-demo'))})();
+</script>
+</body>
+</html>
