@@ -1,0 +1,17 @@
+/* Mobile menu: full screen, slides down from the top. Shared by every page. */
+.mm{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;box-sizing:border-box;background:#4F1F3A;color:#FBF3EC;overflow-y:auto;overscroll-behavior:contain;transform:translateY(-100%);transition:transform .38s cubic-bezier(.22,.8,.24,1)}
+.mm.in{transform:none}
+.mm::backdrop{background:transparent}
+.mm-x{position:absolute;top:14px;right:10px;width:44px;height:44px;padding:0;margin:0;background:none;border:0;cursor:pointer}
+.mm-x::before,.mm-x::after{content:"";position:absolute;left:10px;top:21px;width:24px;height:2.5px;border-radius:2px;background:#FBF3EC;transform:rotate(45deg)}
+.mm-x::after{transform:rotate(-45deg)}
+.mm nav{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:76px 20px 48px}
+.mm nav a{display:block;padding:14px 0;font-family:'Gambetta','Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,12vw,52px);line-height:1.1;letter-spacing:-.01em;text-transform:none;text-decoration:none;color:#FBF3EC}
+.mm nav a+a{border-top:1px solid rgba(251,243,236,.2)}
+.mm nav a[aria-current],.mm nav a:active{color:#C8F23B}
+.mm :focus-visible{outline:2px solid #C8F23B;outline-offset:4px;border-radius:4px}
+html.mm-lock{overflow:hidden}
+@media (max-height:480px){.mm nav{justify-content:flex-start;padding:20px 76px 20px 20px}.mm nav a{font-size:28px;padding:10px 0}}
+@media (prefers-reduced-motion:reduce){.mm{transition:none}}
+/* top bar: logo and menu icon share one centre line (36px down) and 20px side margins */
+@media (max-width:860px){.nv2{top:14px;right:10px}.top .tab .logo,.hdr .logo{transform:translateY(11px)}}
