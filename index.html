@@ -728,8 +728,12 @@ html{scroll-behavior:smooth}
 .dnote .shot{display:block;position:relative;overflow:hidden;min-height:0}
 .dnote .shot img{position:absolute;margin:0;transform:none;transition:transform .25s}
 .dnote .shot.pscr img{left:0;top:14px;width:auto;max-width:none;border:0;border-radius:10px 0 0 0;box-shadow:0 0 0 1px rgba(79,31,58,.15)}
-.dnote .shot.pfon img{left:50%;top:22px;translate:-50% 0}
-.dnote:hover .shot img{transform:translateY(-8px)}
+.iph{position:absolute;top:18px;width:41%;max-width:160px;padding:4px;box-sizing:border-box;background:#0b0b0c;border-radius:25px;box-shadow:0 0 0 1px #3a3937,0 0 0 2.5px #b9b4ab,0 0 0 3px #7d7972,0 8px 16px -6px rgba(0,0,0,.35);transition:transform .25s}
+.iph:first-child{right:calc(50% + 10px)}.iph:last-child{left:calc(50% + 10px);top:42px}
+.iph::before{content:"";position:absolute;z-index:1;top:9px;left:50%;width:30%;height:11px;margin-left:-15%;border-radius:9px;background:radial-gradient(circle at calc(100% - 6px) 50%,#23263a 0 1.6px,transparent 2px),#000}
+.iph::after{content:"";position:absolute;left:-5px;top:62px;width:2px;height:11px;border-radius:2px 0 0 2px;background:#a8a39a;box-shadow:0 22px 0 #a8a39a,0 29px 0 #a8a39a,0 44px 0 #a8a39a,0 51px 0 #a8a39a}
+.dnote .shot.pfon .iph img{position:static;translate:none;width:100%;max-width:none;height:auto;border:0;border-radius:21px}
+.dnote:hover .shot.pscr img,.dnote:hover .iph{transform:translateY(-8px)}
 @media (min-width:861px){
 .pgd{display:block;padding:88px var(--gx) 104px}
 .pgd .pgh{width:auto;display:grid;grid-template-columns:1fr auto;column-gap:48px;align-items:end;margin-bottom:60px}
@@ -743,7 +747,7 @@ html{scroll-behavior:smooth}
 .pgd .shot.pscr{margin-left:20px}.pgd .dnote .shot.pscr img{height:auto;width:135%}
 @media (max-width:1180px){.pgd .pgc{gap:20px}.pgd .dnote{height:330px}.pgd .dnote .shot.pscr img{height:auto;width:calc(100% + 2px)}}
 }
-@media (max-width:860px){.pgc{gap:26px}.dnote{height:300px;display:grid;grid-template-rows:auto 1fr}.dn-t{padding:22px 22px 0}.dnote .shot{margin-left:22px}.dnote .shot.pfon{margin-left:0}.dnote .shot.pscr img{height:230px}.dnote .shot.pfon img{width:104px}}
+@media (max-width:860px){.pgc{gap:26px}.dnote{height:340px;display:grid;grid-template-rows:auto 1fr}.dn-t{padding:22px 22px 0}.dnote .shot{margin-left:22px}.dnote .shot.pfon{margin-left:0}.dnote .shot.pscr img{height:230px}}
 </style>
 <link rel="stylesheet" href="case-studies/dnc-figures.css">
 <link rel="stylesheet" href="mobile-menu.css">
@@ -793,8 +797,8 @@ html{scroll-behavior:smooth}
       <p class="pgs"><span>take a look</span><svg viewBox="0 0 60 34" fill="none" stroke="#C8F23B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24 C18 8 38 6 54 16"/><path d="M43 8 L55 16 L44 24"/></svg></p></div>
     <div class="pgc">
       <a class="dnote lm" href="playground/sweet-spot.html"><span class="dn-t"><span class="dn-tt">Building a tool that checks 99 stock charts in seconds</span><span class="dn-ds">A practice log for building with AI: what I tried, what broke and what I changed.</span><span class="go">Read the log →</span></span><span class="shot pscr"><img src="case-studies/img/sweet-spot/02_home.png" alt="" loading="lazy"></span></a>
-      <a class="dnote pk" href="playground/inspira-demo/index.html?loop" data-demo="playground/inspira-demo/index.html?loop" data-ratio="0.47" data-title="Inspira demo"><span class="dn-t"><span class="dn-tt">Inspira, start to finish</span><span class="dn-ds">From a pile of balloon inspo to a message sent to a decorator. It plays itself.</span><span class="go">Watch it →</span></span><span class="shot pfon"><img src="case-studies/img/inspira/19-Homepage.png" alt="" loading="lazy"></span></a>
-      <a class="dnote cr" href="playground/muscle-maps-demo/index.html?loop" data-demo="playground/muscle-maps-demo/index.html?loop" data-ratio="0.461" data-title="Muscle Maps demo"><span class="dn-t"><span class="dn-tt">Muscle Maps, mid-workout</span><span class="dn-ds">The between-sets check from the Ladder case study: target muscles, a lower-back warning, a form tip.</span><span class="go">Watch it →</span></span><span class="shot pfon"><img src="case-studies/img/ladder/thumb-map.png" alt="" loading="lazy"></span></a>
+      <a class="dnote pk" href="playground/inspira-demo/index.html?loop" data-demo="playground/inspira-demo/index.html?loop" data-ratio="0.47" data-title="Inspira demo"><span class="dn-t"><span class="dn-tt">Inspira, start to finish</span><span class="dn-ds">From a pile of balloon inspo to a message sent to a decorator. It plays itself.</span><span class="go">Watch it →</span></span><span class="shot pfon"><span class="iph"><img src="case-studies/img/inspira/19-Homepage.png" alt="" loading="lazy"></span><span class="iph"><img src="case-studies/img/inspira/11-Discover_-_Profile_view_-__shortlist.png" alt="" loading="lazy"></span></span></a>
+      <a class="dnote cr" href="playground/muscle-maps-demo/index.html?loop" data-demo="playground/muscle-maps-demo/index.html?loop" data-ratio="0.461" data-title="Muscle Maps demo"><span class="dn-t"><span class="dn-tt">Muscle Maps, mid-workout</span><span class="dn-ds">The between-sets check from the Ladder case study: target muscles, a lower-back warning, a form tip.</span><span class="go">Watch it →</span></span><span class="shot pfon"><span class="iph"><img src="case-studies/img/ladder/playground-set.jpg" alt="" loading="lazy"></span><span class="iph"><img src="case-studies/img/ladder/playground-map.jpg" alt="" loading="lazy"></span></span></a>
     </div>
   </section>
   <footer class="foot" id="contact">
