@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sweet Spot: a stock scanner, built twice · Ayo Odubola</title>
+<title>Sweet Spot: a practice log for building with AI · Ayo Odubola</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../img/meta/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../img/meta/icon-512.png">
 <link rel="apple-touch-icon" href="../img/meta/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ayo Odubola">
-<meta property="og:title" content="Sweet Spot: a stock scanner, built twice · Ayo Odubola">
-<meta property="og:description" content="A stock scanner that checks your whole watchlist for you. What changed in the design, and what I learned about working with AI.">
+<meta property="og:title" content="Sweet Spot: a practice log for building with AI · Ayo Odubola">
+<meta property="og:description" content="Building a tool that checks 99 stock charts in seconds. A practice log: what I tried, what broke and what I changed.">
 <meta property="og:url" content="https://ayoodubola.com/playground/sweet-spot.html">
 <meta property="og:image" content="https://ayoodubola.com/img/meta/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A stock scanner that checks your whole watchlist for you. What changed in the design, and what I learned about working with AI.">
+<meta name="description" content="Building a tool that checks 99 stock charts in seconds. A practice log: what I tried, what broke and what I changed.">
 <link rel="stylesheet" href="../case-studies/case-study.css">
 <link rel="stylesheet" href="../mobile-menu.css">
 </head>
@@ -106,59 +106,125 @@ body .hdr .logo{background:var(--bd)}
 .ss-logos .on img{outline:4px solid var(--lime);outline-offset:3px}
 .ss-logos figcaption{font-size:13px;line-height:1.35;margin-top:10px;opacity:.8}
 @media (max-width:760px){.ss-logos{grid-template-columns:1fr 1fr}}
+.ds-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ds-c{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ds-c b{grid-column:1/-1;font-size:15px}
+.ds-s{display:grid;gap:5px;padding:8px;border-radius:10px;border:1px solid rgba(79,31,58,.14)}
+.ds-s i{font-style:normal;font-size:11.5px;font-weight:700;line-height:1;border-radius:6px;padding:11px 7px;box-shadow:inset 0 0 0 1px rgba(79,31,58,.07)}
+.ds-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.ds-l>div{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid rgba(79,31,58,.16);border-radius:12px;padding:14px 16px}
+.sec .ds-l p{margin:0;font-size:13.5px;line-height:1.4}.ds-l b{display:block;font-size:15px}
+.ds-d{display:flex;flex:none}.ds-d i{width:30px;height:44px}.ds-d i:first-child{border-radius:8px 0 0 8px}.ds-d i:last-child{border-radius:0 8px 8px 0}
+.ds-d.lg{width:60px;height:44px;border-radius:8px;background:#40162F}.ds-d.lg img{width:100%;height:100%;object-fit:contain;padding:5px;box-sizing:border-box}
+@media (max-width:900px){.ds-g{grid-template-columns:1fr 1fr}.ds-l{grid-template-columns:1fr}}
+.vs{list-style:none;margin:28px 0 0;padding:0;max-width:820px;border-top:1px solid rgba(79,31,58,.18)}
+.vs li{margin:0;border-bottom:1px solid rgba(79,31,58,.18)}
+.vs a{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:start;padding:20px 0;color:inherit;text-decoration:none}
+.vs-im{display:block;aspect-ratio:3/2;border-radius:8px;overflow:hidden;border:1px solid rgba(79,31,58,.18);background:#fff}
+.vs-im img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.vs-im.tm{background:#1d1a24;color:#e8e3ef;font:10.5px/1.6 ui-monospace,Menlo,monospace;padding:12px 10px;box-sizing:border-box}
+.vs-t{font-size:16px;line-height:1.4}
+.vs-t b{display:block;font-size:18px;margin-bottom:6px}.vs-t>span{display:grid;grid-template-columns:82px minmax(0,1fr);margin-top:3px}.vs-t em{font-style:normal;font-weight:700;opacity:.65}
+.vs a:hover b{text-decoration:underline;text-underline-offset:4px}
+.vs .on .vs-im{outline:3px solid var(--lime);outline-offset:2px}
+@media (max-width:600px){.vs a{grid-template-columns:1fr;gap:12px}.vs-im{width:150px}.vs-t>span{grid-template-columns:76px minmax(0,1fr)}}
 </style>
 <main>
 <section class="sx-hero">
   <div class="sx-hero-in">
     <div class="sx-hero-t">
-      <span class="label">Sweet Spot</span>
-      <h2 class="big">A stock scanner that checks your whole watchlist for you</h2>
-      <p class="lede">You shouldn’t have to sit in front of charts all day. Sweet Spot checks your watchlist for what you look for and texts you when a stock is worth a look. It’s my second build, and it runs on lessons from the first one, <a href="../playground/scanr.html">Scanr</a>. This is what carried over, what changed, and what I learned about designing with AI.</p>
+      <span class="label">Practice log · Building with AI</span>
+      <h2 class="big">Building a tool that checks 99 stock charts in seconds</h2>
+      <p class="lede">Sweet Spot is a stock scanner I built with AI. It checks your whole watchlist and texts you when a stock is worth a look.</p>
+      <p class="lede">This is the log of how I got there: what I tried, what broke and what I changed.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Product manager, designer, builder, and the only user so far</dd></div>
+        <div><dt>Role</dt><dd>Product manager, designer and builder</dd></div>
         <div><dt>Tools</dt><dd>Claude</dd></div>
-        <div><dt>Status</dt><dd>Running on my Mac. Not launched.</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
       </dl>
     </div>
-    <figure class="ss-vid"><div class="sx-hero-fig"><video controls playsinline preload="none" poster="../case-studies/img/sweet-spot/sweet-spot-poster.jpg" aria-label="A 27 second demo of Sweet Spot: going through charts one at a time, then running a scan and getting a text when a stock is Ready"><source src="../case-studies/img/sweet-spot/sweet-spot-demo.mp4" type="video/mp4"></video></div><figcaption>The 27 second version. Sample data, not my real stocks.</figcaption></figure>
+    <figure class="ss-vid"><div class="sx-hero-fig"><video controls playsinline preload="none" poster="../case-studies/img/sweet-spot/sweet-spot-poster.jpg" aria-label="A 27 second demo of Sweet Spot: going through charts one at a time, then running a scan and getting a text when a stock is Ready"><source src="../case-studies/img/sweet-spot/sweet-spot-demo.mp4" type="video/mp4"></video></div></figure>
   </div>
 </section>
 
 <section class="sec tint" id="context">
   <div class="wrap">
     <span class="label">The problem</span>
-    <h2>Checking about 100 charts, usually to find nothing</h2>
-    <p>Some people buy stocks and hold them for weeks or months. They already know what they’re looking for, and they check for it by reading each stock’s chart. With about 100 stocks on a list and a full-time job, that’s a lot of charts. Some days there’s nothing to trade, and you only find that out after opening every one.</p>
+    <h2>Checking 99 charts, usually to find nothing</h2>
+    <p>Some people buy stocks and hold them for weeks or months. They already know what they’re looking for, and they check for it by reading each stock’s chart. With 99 stocks on a list and a full-time job, that’s a lot of charts. Some days there’s nothing to trade, and you only find that out after opening every one.</p>
     <figure class="sx"><img src="../case-studies/img/sweet-spot/00_chart_blurred.png" alt="A stock chart with price candles, average lines and volume, next to a long watchlist that has been blurred" loading="lazy"><figcaption>One stock on the screen. On the right is the rest of the list to get through, blurred because it’s mine.</figcaption></figure>
-    <p>Other scanners are fine for finding new stocks. This is for people who already have their stocks. It needed to check the list they have for the setup they want, and leave them alone the rest of the time.</p>
-    <p>You don’t need to know anything about investing to follow this. It’s about turning a checklist in someone’s head into a product, with AI doing the building.</p>
+    <p>Other scanners are fine for finding new stocks. This is for people who already have their stocks. It needed to check the list they have, and leave them alone the rest of the time.</p>
+  </div>
+</section>
+
+<section class="sec" id="versions">
+  <div class="wrap">
+    <span class="label">The log</span>
+    <h2>Each version showed me what to change next</h2>
+    <p>Sometimes that was the design. Sometimes it was what the tool did. AI made each version quick to build, so I could use it and find out.</p>
+    <ol class="vs">
+      <li><a href="#first"><span class="vs-im"><img src="img/scanr/01_first_concept_table.png" alt="" loading="lazy"></span><span class="vs-t"><b>First try</b><span><em>Tried</em>I pasted in my rules and asked for a scanner.</span><span><em>Broke</em>It only looked like one. I had to set every condition by hand.</span><span><em>Changed</em>Asked for something that could scan.</span></span></a></li>
+      <li><a href="#first"><span class="vs-im tm" aria-hidden="true">$ python<br>stock_scanner.py</span><span class="vs-t"><b>Second try</b><span><em>Tried</em>A script that scans my list.</span><span><em>Broke</em>The results came out in a terminal. I never ran it.</span><span><em>Changed</em>Stopped and wrote down what I needed.</span></span></a></li>
+      <li><a href="#first"><span class="vs-im"><img src="img/scanr/02_tradingview_sidebar.png" alt="" loading="lazy"></span><span class="vs-t"><b>Third try</b><span><em>Tried</em>A real scan, with the list on the left and results on the right.</span><span><em>Broke</em>It was still rough, but it was the right direction.</span><span><em>Changed</em>Kept the layout and built on it.</span></span></a></li>
+      <li><a href="#scanr"><span class="vs-im"><img src="img/scanr/03_v11_dashboard.png" alt="" loading="lazy"></span><span class="vs-t"><b>Version 11</b><span><em>Tried</em>Colored cards, dots, and a tag for everything.</span><span><em>Broke</em>There was too much to read, and I couldn’t tell the dots apart.</span><span><em>Changed</em>Swapped dots for labels. One label per row.</span></span></a></li>
+      <li><a href="#half"><span class="vs-im"><img src="../case-studies/img/sweet-spot/01_scanr_blurred.png" alt="" loading="lazy"></span><span class="vs-t"><b>Scanr, finished</b><span><em>Tried</em>The cleaned-up version. I used it every day.</span><span><em>Broke</em>It flagged 49 of 100 stocks.</span><span><em>Changed</em>Started again, with a brief this time.</span></span></a></li>
+      <li class="on"><a href="#rebuild"><span class="vs-im"><img src="../case-studies/img/sweet-spot/02_home.png" alt="" loading="lazy"></span><span class="vs-t"><b>Sweet Spot</b><span><em>Tried</em>Three labels, and a home screen that only shows what needs action.</span><span><em>Broke</em>It circled dips on charts that didn’t have one.</span><span><em>Changed</em>Checked it against charts I know. Next up is making it work for other people.</span></span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sand" id="first">
+  <div class="wrap">
+    <span class="label">Structure</span>
+    <h2>One looked right, one worked, and the third did both</h2>
+    <p>I pasted my rules into Claude and asked if this could be built. No brief, no wireframe. AI fills in whatever you don’t tell it, and I hadn’t told it much.</p>
+    <div class="rd-row">
+      <div class="rd zm"><small>First try</small><h4>Looked right, couldn’t scan</h4><p>I had to set every condition by hand, so I was the one doing the scanning.</p><img src="img/scanr/01_first_concept_table.png" alt="First try: a dashboard with a results table, grade badges and filters, where each condition is picked by hand" loading="lazy"><span class="chip bad">× no real data</span></div>
+      <div class="rd"><small>Second try</small><h4>Could scan, wouldn’t use it</h4><p>My whole review: “I don’t want all this to be in a terminal. I want a front facing UI.”</p><pre>$ pip install -r requirements.txt
+$ python stock_scanner.py my_watchlist.csv
+
+# Results print in your terminal
+# and save to scan_results.csv</pre><span class="chip bad">× never ran it</span></div>
+    </div>
+    <p><strong>What I changed.</strong> I stopped and wrote down what goes in, what comes out, what I should see first and what it shouldn’t do yet. It took twenty minutes, and I should have done it first.</p>
+    <div class="rd zm rd-3"><small>Third try</small><h4>Both: real scan, real UI</h4><p>The list on the left, the results on the right.</p><img src="img/scanr/02_tradingview_sidebar.png" alt="Third try: a watchlist on the left and scan results on the right, wired to the real scan" loading="lazy"><span class="chip good">✓ the direction that stuck</span></div>
+    <p class="crisis"><span>Settle what it does and what comes first before how it looks.</span></p>
   </div>
 </section>
 
 <section class="sec" id="scanr">
   <div class="wrap">
-    <span class="label">Version one</span>
-    <h2>Scanr worked. It also flagged half the list.</h2>
-    <p>For Scanr, I pasted my rules into Claude and asked if it could be built. No brief, no wireframe. It took more than a dozen versions and about three weeks to get to one I used. I kept a log of how that went: <a href="../playground/scanr.html">what I tried, what broke and what I’d do differently →</a></p>
-    <figure class="sx wide"><img src="../case-studies/img/sweet-spot/01_scanr_blurred.png" alt="The final Scanr dashboard, with grades, filters and colored rows. It says: found setups in 49 of 100 tickers. Stock names are blurred." loading="lazy"><figcaption>The final Scanr. Under the greeting: “Found setups in 49 of 100 tickers.”</figcaption></figure>
-    <p>Stocks got grades, and some got three at once. There were four colors, plus filters for grade, direction and price, because there was so much to filter. On the day of that screenshot, it found something in <strong>49 of 100 stocks</strong>.</p>
-    <p class="crisis"><span>A tool that’s meant to narrow down your list shouldn’t hand you back half of it.</span></p>
-    <h3>What I took from Scanr into Sweet Spot</h3>
-    <ul class="sx-list">
-      <li><a href="../playground/scanr.html#scope">Set the direction first.</a> The brief got written before the build this time.</li>
-      <li><a href="../playground/scanr.html#explore">AI speeds up the building, not the design steps.</a> I had a mockup before I had an app.</li>
-      <li><a href="../playground/scanr.html#taste">If people have to decode it, it isn’t clear.</a> In Scanr, that turned dots into grade labels. Here, it got rid of the grades.</li>
-      <li><a href="../playground/scanr.html#verify">Check it before you trust it.</a> Still true. See lesson 05.</li>
-    </ul>
+    <span class="label">Recognition over recall</span>
+    <h2>Most of the versions after that took something away</h2>
+    <p>I called it Scanr. It took about three weeks and more than a dozen versions to finish. Each one was quick to build, so I skipped the sketches and judged them by clicking through.</p>
+    <div class="sx-row">
+      <figure class="sx"><img src="img/scanr/03_v11_dashboard.png" alt="Version 11: results as cards with many tags and badges" loading="lazy"><figcaption><span class="sx-tag">Version 11</span><br>Colored cards, a wall of tags, a badge for everything.</figcaption></figure>
+      <figure class="sx"><img src="../case-studies/img/sweet-spot/01_scanr_blurred.png" alt="The finished Scanr: one label per row, results grouped by grade. Stock names are blurred." loading="lazy"><figcaption><span class="sx-tag">Finished</span><br>One label per row.</figcaption></figure>
+    </div>
+    <p><strong>Some problems only showed up when I used it.</strong> The colored dots in the sidebar looked tidy, but I had to hover over each one to remember what it meant. Color alone asks you to remember a legend, so the dots became labels.</p>
+    <div class="sx-row tall">
+      <figure class="sx"><img src="img/scanr/03_v11_sidebar.png" alt="Version 11 sidebar with colored dots" loading="lazy"><figcaption><span class="sx-tag">Version 11</span><br>Dots: you have to remember what each color means.</figcaption></figure>
+      <figure class="sx"><img src="img/scanr/04_v13_sidebar.png" alt="Version 13 sidebar with grade labels" loading="lazy"><figcaption><span class="sx-tag">Version 13</span><br>Labels: the answer is on the screen.</figcaption></figure>
+    </div>
+    <p><strong>What I’d do differently.</strong> Start with a rough layout. It’s quicker to throw away, and it settles the structure before you’re arguing about color and labels.</p>
   </div>
 </section>
 
-<section class="sec sand" id="brief">
+<section class="sec tint" id="half">
   <div class="wrap">
-    <span class="label">Lesson 01 · Direction</span>
-    <h2>The second time, I wrote the brief first</h2>
-    <p class="ss-from"><span class="sx-tag">Carried over</span> <a href="../playground/scanr.html#scope">Scanr, lesson 01</a></p>
-    <p>AI builds what you say, and fills in whatever you didn’t. With Scanr, it filled in a lot. So before Sweet Spot had a single working screen, I wrote down what it should look like, what it should say and what it should leave out.</p>
+    <span class="label">Signal and noise</span>
+    <h2>It was easy to read. It still flagged half the list.</h2>
+    <p>I used Scanr every day. On the day of that screenshot, it found something in <strong>49 of 100 stocks</strong>. Some had three grades at once, and there were filters for grade, direction and price because there was so much to filter.</p>
+    <p class="crisis"><span>A tool that’s meant to narrow down your list shouldn’t hand you back half of it.</span></p>
+    <p>So I rebuilt it from scratch, and that became Sweet Spot.</p>
+  </div>
+</section>
+
+<section class="sec sand" id="rebuild">
+  <div class="wrap">
+    <span class="label">The rebuild</span>
+    <h2>This time, I wrote the brief first</h2>
+    <p>Before there was a working screen, I wrote down what it should look like, what it should say and what it should leave out.</p>
     <div class="rd rd-3"><small>From my brief</small><pre>LABELS (no grades, no scores)
 - Ready: passes every check
 - Almost there: misses one or two
@@ -166,106 +232,99 @@ body .hdr .logo{background:var(--bd)}
 
 LOOK AND WORDING
 - Plum and burgundy base, flat colours, lots of space.
-- No gradients and no fruit pictures.
 - Plain words. Don't say "buy" or "signal".
 
 Give me a short plan in plain English first.
 Don't build until I say yes.</pre><span class="chip good">✓ written before the build</span></div>
-    <p>The direction held this time. The lists on the left and the one big chart were in the first mockup, and they’re still there now.</p>
-    <figure class="sx wide"><img src="../case-studies/img/sweet-spot/04_first_mockup.png" alt="The first Sweet Spot mockup: handwritten logo, a dark Ready list with checkboxes, and one large chart" loading="lazy"><figcaption><span class="sx-tag">First mockup</span><br>Handwritten logo, checkboxes, and “leaps”, a word that only means something if you trade options. All three are gone. Sample data.</figcaption></figure>
+    <figure class="sx wide"><img src="../case-studies/img/sweet-spot/04_first_mockup.png" alt="The first Sweet Spot mockup: handwritten logo, a dark Ready list with checkboxes, and one large chart" loading="lazy"><figcaption><span class="sx-tag">First mockup</span><br>The lists on the left and the one big chart are still there now. The checkboxes went, and so did “leaps”, a word that only means something if you trade options. Sample data.</figcaption></figure>
   </div>
 </section>
 
 <section class="sec" id="labels">
   <div class="wrap">
-    <span class="label">Lesson 02 · Clarity</span>
+    <span class="label">Words</span>
     <h2>Three labels replaced all the grades</h2>
     <div class="sx-side ss-labels">
       <figure class="sx"><img src="../case-studies/img/sweet-spot/03_labels.png" alt="Three stacked boxes: Ready with 2 stocks, Almost there with 3 and what each one needs, and Nothing yet with the rest" loading="lazy"><figcaption>Sample data.</figcaption></figure>
       <div>
-        <p class="ss-from"><span class="sx-tag">Carried over</span> <a href="../playground/scanr.html#taste">Scanr, lesson 03</a></p>
         <p>A grade still leaves you with a question: what do you do with an A? <strong>Ready, Almost there and Nothing yet</strong> don’t need a legend, and each stock only gets one.</p>
-        <p><strong>Color does one job.</strong> The darker the box, the closer the stock is. In Scanr, green, blue, purple and red all meant something different.</p>
         <p><strong>Almost there says what’s missing.</strong> “Needs more volume” tells you whether to check back. A lower grade never did.</p>
         <p><strong>Ready was the hard one.</strong> I worried it sounded like an instruction to buy. “Worth a look” was safer, but weak. I kept Ready and put the caveat right under it: “Meets all your rules. Not a buy signal.”</p>
+        <p><strong>Buttons say what they do.</strong> “I took it” became “I bought this”. Same button, less guessing.</p>
       </div>
     </div>
-    <p class="crisis"><span>AI gave me plenty of words to pick from. Knowing which one would mislead someone was on me.</span></p>
   </div>
 </section>
 
 <section class="sec tint" id="cut">
   <div class="wrap">
-    <span class="label">Lesson 03 · Editing</span>
-    <h2>AI will happily add things. I had to take them off.</h2>
-    <p>Adding a panel takes minutes now, so nothing stops you from adding ten. At one point the home screen listed all my entry rules. It looked thorough. But I know my rules. Not having to go through them is the point of the scanner.</p>
-    <p>So Home got a rule of its own: <strong>it only shows what needs action today.</strong></p>
+    <span class="label">Hierarchy</span>
+    <h2>If everything’s on the home screen, nothing stands out</h2>
+    <p>Adding a panel takes minutes now, so nothing stops you from adding ten. At one point the home screen listed all my entry rules. But I know my rules. Not having to go through them is the point.</p>
+    <p>So Home got a rule of its own: <strong>it only shows what needs action today.</strong> The entry rules came off. A section for popular sectors never went on.</p>
+    <p><strong>The layout follows the same order.</strong> The lists come first, on the left. The stock you pick gets the one big chart. Guidelines and open positions sit underneath.</p>
     <figure class="sx wide"><img src="../case-studies/img/sweet-spot/02_home.png" alt="Sweet Spot home screen: three labelled lists on the left, one large chart on the right, with guidelines and open positions below" loading="lazy"><figcaption><span class="sx-tag">Now</span><br>What’s Ready, one chart, and anything you already own. Sample data.</figcaption></figure>
-    <div class="sx-bugs">
-      <div><h4>Taken off</h4><p>The entry rules, the Guide tab, the mini charts and groups on the watchlist, and the handwriting.</p></div>
-      <div><h4>Never went on</h4><p>A section for popular sectors. It was my idea. It didn’t pass my own rule.</p></div>
-      <div><h4>Reworded</h4><p>“I took it” became “I bought this”. Same button, less guessing.</p></div>
-    </div>
+  </div>
+</section>
+
+<section class="sec" id="quiet">
+  <div class="wrap">
+    <span class="label">Attention</span>
+    <h2>Most of the time, it should leave you alone</h2>
+    <p>Sweet Spot scans at set times, so you don’t have to remember to open it. Say you have 99 stocks and 1 is Ready. You get one text, and you open one chart.</p>
+    <p><strong>A text has to be worth it.</strong> You get one when a stock turns Ready, or when one you own reaches a point you said you’d act on. “Almost there” doesn’t get a text, and the same stock won’t text you about Ready twice in a day.</p>
+    <p><strong>It doesn’t text you when you’re already there.</strong> If you run the scan yourself, you’re looking at the page.</p>
+    <p><strong>Messages don’t push Home around.</strong> They get one short line under the greeting, and the rest wait in Notifications.</p>
   </div>
 </section>
 
 <section class="sec sand" id="look">
   <div class="wrap">
-    <span class="label">Lesson 04 · Taste</span>
-    <h2>My brief said no fruit pictures. A day later, the logo was a berry.</h2>
-    <p>That one was my fault. Dark plum made me think of “the darker the berry, the sweeter the juice”, and it got out of hand. The logo was a berry, the themes were named after berries, and the watchlist said “Darkest is ripest.”</p>
-    <p>AI never told me to stop. It will take any idea you give it as far as you let it. A couple of days in, I looked at it properly and there was no reason for a stock scanner to have berries in it. The color stayed. The fruit went.</p>
-    <h3>The logo took 18 rounds</h3>
-    <p>I wanted an S that also looks like a stock dipping and climbing back, with a dot where I’d buy. That’s easy to say. It was hard to get without it looking squiggly or too girly.</p>
-    <div class="ss-logos">
-      <figure><img src="../case-studies/img/sweet-spot/logo/1.svg" alt="Berry logo with handwritten lettering" loading="lazy"><figcaption>The berry</figcaption></figure>
-      <figure><img src="../case-studies/img/sweet-spot/logo/2.svg" alt="A dip shape with a dot at the bottom" loading="lazy"><figcaption>Round 1, a dip</figcaption></figure>
-      <figure><img src="../case-studies/img/sweet-spot/logo/3.svg" alt="A letter S with a dot" loading="lazy"><figcaption>Round 1, an S</figcaption></figure>
-      <figure><img src="../case-studies/img/sweet-spot/logo/4.svg" alt="A dip line drawn over a letter S" loading="lazy"><figcaption>Round 3, both at once</figcaption></figure>
-      <figure><img src="../case-studies/img/sweet-spot/logo/5.svg" alt="A jagged arrow through a circle" loading="lazy"><figcaption>Round 5, jagged</figcaption></figure>
-      <figure><img src="../case-studies/img/sweet-spot/logo/6.svg" alt="A curved arrow with a ring partway up" loading="lazy"><figcaption>Round 9, the dot moves up</figcaption></figure>
-      <figure><img src="../case-studies/img/sweet-spot/logo/7.svg" alt="A straight V-shaped arrow with a dot at the bottom" loading="lazy"><figcaption>Round 12, straight lines</figcaption></figure>
-      <figure class="on"><img src="../case-studies/img/sweet-spot/logo/8.svg" alt="The final logo: a smooth S-shaped arrow through a plum circle with a white dot in the middle" loading="lazy"><figcaption>The one</figcaption></figure>
-    </div>
-    <p>AI could draw three more in a minute. It couldn’t tell me which one was right, and for a while neither could I. Looking at the wrong ones is how I worked it out.</p>
-    <h3>Four themes, each with a night mode</h3>
-    <p>I like plum. I also didn’t want the look to put off half the people who might use it. I tried more colors than I needed and kept four: Plum, Lavender, Navy and Teal.</p>
-    <figure class="sx ss-themes"><img src="../case-studies/img/sweet-spot/theme-plum-day.jpg" alt="The home screen in Plum, day mode" loading="lazy"><img src="../case-studies/img/sweet-spot/theme-plum-night.jpg" alt="The home screen in Plum, night mode" loading="lazy"><img src="../case-studies/img/sweet-spot/theme-lavender-day.jpg" alt="The home screen in Lavender, day mode" loading="lazy"><img src="../case-studies/img/sweet-spot/theme-lavender-night.jpg" alt="The home screen in Lavender, night mode" loading="lazy"><img src="../case-studies/img/sweet-spot/theme-navy-day.jpg" alt="The home screen in Navy, day mode" loading="lazy"><img src="../case-studies/img/sweet-spot/theme-navy-night.jpg" alt="The home screen in Navy, night mode" loading="lazy"><img src="../case-studies/img/sweet-spot/theme-teal-day.jpg" alt="The home screen in Teal, day mode" loading="lazy"><img src="../case-studies/img/sweet-spot/theme-teal-night.jpg" alt="The home screen in Teal, night mode" loading="lazy"><figcaption>Plum, Lavender, Navy and Teal, by day and by night. Sample data.</figcaption></figure>
-    <p>Teal started out as a slate grey that never worked. It was too blue, then too grey, then a bit green, and the green turned out to be the good part. Night mode isn’t plain black either. Each one is a dark version of its own color.</p>
-    <p>Some things don’t change with the theme. The darkest box is Ready by day, green and red still mean up and down, and the logo stays the same.</p>
+    <span class="label">Design system</span>
+    <h2>Four themes, and Ready still means Ready in all of them</h2>
+    <p>I didn’t want the look to put off half the people who might use it, so there are four themes, each with a night mode. That’s eight versions of every screen, and they all have to say the same thing.</p>
+    <p><strong>Color has one job.</strong> In Scanr, green, blue, purple and red all meant something different. Here, color only tells you how close a stock is. Ready always stands out most. It’s the darkest box by day and the brightest one at night.</p>
+    <figure class="sx ds"><div class="ds-g">
+      <div class="ds-c"><b>Plum</b><span class="ds-s" style="background:#F9F4F1"><i style="background:#40162F;color:#fff">Ready</i><i style="background:#DFC6D3;color:#40162F">Almost</i><i style="background:#ECEAEB;color:#40162F">Nothing</i></span><span class="ds-s" style="background:#1C0F18"><i style="background:#732A62;color:#fff">Ready</i><i style="background:#49273F;color:#fff">Almost</i><i style="background:#3C2C36;color:#fff">Nothing</i></span></div>
+      <div class="ds-c"><b>Lavender</b><span class="ds-s" style="background:#F5F5F6"><i style="background:#2E1D49;color:#fff">Ready</i><i style="background:#D1C8E3;color:#2E1D49">Almost</i><i style="background:#EBEBED;color:#2E1D49">Nothing</i></span><span class="ds-s" style="background:#151121"><i style="background:#563387;color:#fff">Ready</i><i style="background:#382C50;color:#fff">Almost</i><i style="background:#342D3D;color:#fff">Nothing</i></span></div>
+      <div class="ds-c"><b>Navy</b><span class="ds-s" style="background:#F4F5F8"><i style="background:#162648;color:#fff">Ready</i><i style="background:#C4CFE1;color:#162648">Almost</i><i style="background:#EAEBED;color:#162648">Nothing</i></span><span class="ds-s" style="background:#0D141F"><i style="background:#21468D;color:#fff">Ready</i><i style="background:#233452;color:#fff">Almost</i><i style="background:#2A323F;color:#fff">Nothing</i></span></div>
+      <div class="ds-c"><b>Teal</b><span class="ds-s" style="background:#FFFFFF"><i style="background:#0E3A4A;color:#fff">Ready</i><i style="background:#E1EBEF;color:#1D2A30">Almost</i><i style="background:#FFFFFF;color:#1D2A30">Nothing</i></span><span class="ds-s" style="background:#10151A"><i style="background:#23657C;color:#fff">Ready</i><i style="background:#22363F;color:#fff">Almost</i><i style="background:#272F32;color:#fff">Nothing</i></span></div>
+    </div><figcaption>The same three jobs in every theme, by day and by night.</figcaption></figure>
+    <p><strong>Some things are locked.</strong> Green and red mean up and down, so no theme can touch them. They only get lighter at night, so you can still read them.</p>
+    <p><strong>There’s one design to look after.</strong> Every screen is styled once, in plum, and the other themes are worked out from it. They change the color but keep the same steps from light to dark, so the text stays as easy to read.</p>
   </div>
 </section>
 
-<section class="sec" id="verify">
+<section class="sec tint" id="verify">
   <div class="wrap">
-    <span class="label">Lesson 05 · Checking</span>
-    <h2>AI sounds equally sure when it’s wrong</h2>
-    <p class="ss-from"><span class="sx-tag">Carried over</span> <a href="../playground/scanr.html#verify">Scanr, lesson 04</a></p>
-    <p>Sweet Spot circles the spot on a chart where the stock dipped. It looked great. Then I opened one chart and there was no dip there.</p>
-    <p>It had been circling any stock that was below the line, including ones that had been down there for weeks. There were circles on <strong>82 of 98 charts</strong>. The right number was <strong>31</strong>.</p>
+    <span class="label">Trust</span>
+    <h2>It looked great. It was also wrong.</h2>
+    <p>When Scanr was missing information about a stock, it counted that as a pass and never mentioned it. It should have said “unknown”. I only found out by comparing the results with my own charts.</p>
+    <p>Some of it was on me. “In an uptrend” meant something to me and nothing to the code, so I had to write down exactly what counts.</p>
+    <p>Sweet Spot circles the spot on a chart where the stock dipped. Then I opened one chart and there was no dip there. It had circled <strong>82 of 98 charts</strong>. The right number was <strong>31</strong>.</p>
     <p>I didn’t find that by reading code. I’ve looked at a lot of charts, and that one looked wrong.</p>
+    <p><strong>What I do now.</strong> I compare the results with a chart I trust before I rely on them.</p>
     <p class="crisis"><span>You can only catch it if you know what right looks like.</span></p>
   </div>
 </section>
 
-<section class="sec tint" id="others">
+<section class="sec sand" id="others">
   <div class="wrap">
-    <span class="label">What’s next</span>
+    <span class="label">The next version</span>
     <h2>It fits me perfectly, which is a problem</h2>
-    <p>When I finished Scanr, I wondered how much of it would hold up for someone who isn’t me. I’d like other people to be able to use Sweet Spot, and my first rules page only let you edit <em>my</em> rules. If you don’t trade the way I do, that’s not much of a choice.</p>
-    <p>So I’m designing a setup that asks how you decide, in full sentences, and builds the rules from your answers.</p>
-    <figure class="sx wide"><img src="../case-studies/img/sweet-spot/05_first_run.png" alt="Setup sketch asking: What are you waiting for? With four plain-sentence choices, and a list of your rules so far on the right" loading="lazy"><figcaption>A clickable sketch of the setup. It isn’t in the app yet.</figcaption></figure>
-    <p>Next is watching people try to set it up without me. I expect to be humbled.</p>
+    <p>I’m still the only one using it. I’d like other people to be able to, and my first rules page only let you edit <em>my</em> rules. If you don’t trade the way I do, that’s not much of a choice.</p>
+    <p>So now it starts by asking what you’re looking for. You can pick a common setup and change it, or start from scratch.</p>
+    <figure class="sx wide"><img src="../case-studies/img/sweet-spot/05_first_run.png" alt="Setup sketch asking: What are you waiting for? With four plain-sentence choices, and a list of your rules so far on the right" loading="lazy"><figcaption>An early sketch of the setup.</figcaption></figure>
   </div>
 </section>
 
 <section class="sec" id="open">
   <div class="wrap">
     <span class="label pivot">Reflections</span>
-    <h2>What I know about designing with AI now</h2>
-    <p><strong>It made trying things cheap.</strong> I’d never have done 18 rounds of a logo or eight versions of a color scheme by hand.</p>
-    <p><strong>It didn’t make deciding any faster.</strong> It gives you options, agrees with your worst ones and never gets tired of a berry. Someone still has to say what stays.</p>
-    <p><strong>Using the thing beat prompting it.</strong> Sweet Spot is better because I’d used Scanr long enough to be annoyed by it, and I could say exactly why.</p>
+    <h2>AI made it cheap to try things. It didn’t make deciding any faster.</h2>
+    <p><strong>I could try far more than I would have by hand.</strong> More than a dozen versions of Scanr, then a full rebuild.</p>
+    <p><strong>Someone still has to say what stays.</strong> AI gives you options and agrees with your worst ones. What to cut, what to call things and when to stay quiet were all still up to me.</p>
+    <p><strong>Using it taught me more than prompting it.</strong> Sweet Spot is better because I’d used Scanr long enough to be annoyed by it, and I could say exactly why.</p>
     <p>I use the same habits at work: write the brief, don’t skip the design steps, and check the output. <a href="../case-studies/campaign-manager-agent.html">Campaign Manager Agent →</a></p>
     <p><strong>Still open</strong></p>
     <ul class="sx-list">
