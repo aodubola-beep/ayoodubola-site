@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ayo Odubola">
 <meta property="og:title" content="Sweet Spot: a stock scanner, built twice · Ayo Odubola">
-<meta property="og:description" content="I built a stock scanner with AI, then built it again. What changed in the design, and what I learned about working with AI.">
+<meta property="og:description" content="A stock scanner that checks your whole watchlist for you. What changed in the design, and what I learned about working with AI.">
 <meta property="og:url" content="https://ayoodubola.com/case-studies/sweet-spot.html">
 <meta property="og:image" content="https://ayoodubola.com/img/meta/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="I built a stock scanner with AI, then built it again. What changed in the design, and what I learned about working with AI.">
+<meta name="description" content="A stock scanner that checks your whole watchlist for you. What changed in the design, and what I learned about working with AI.">
 <link rel="stylesheet" href="../case-studies/case-study.css">
 <link rel="stylesheet" href="../mobile-menu.css">
 </head>
@@ -112,8 +112,8 @@ body .hdr .logo{background:var(--bd)}
   <div class="sx-hero-in">
     <div class="sx-hero-t">
       <span class="label">Sweet Spot</span>
-      <h2 class="big">I built a stock scanner with AI. Then I built it again.</h2>
-      <p class="lede">I like stock charts. I don’t like staring at them all day. Sweet Spot checks my watchlist against my own rules and texts me when a stock is worth a look. It’s my second build, and it runs on lessons from the first one, <a href="../playground/scanr.html">Scanr</a>. This is what carried over, what changed, and what I learned about designing with AI.</p>
+      <h2 class="big">A stock scanner that checks your whole watchlist for you</h2>
+      <p class="lede">You shouldn’t have to sit in front of charts all day. Sweet Spot checks your watchlist for what you look for and texts you when a stock is worth a look. It’s my second build, and it runs on lessons from the first one, <a href="../playground/scanr.html">Scanr</a>. This is what carried over, what changed, and what I learned about designing with AI.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Product manager, designer, builder, and the only user so far</dd></div>
         <div><dt>Tools</dt><dd>Claude</dd></div>
@@ -128,21 +128,21 @@ body .hdr .logo{background:var(--bd)}
   <div class="wrap">
     <span class="label">The problem</span>
     <h2>Checking about 100 charts, usually to find nothing</h2>
-    <p>I buy stocks and hold them for weeks or months. I have a set of rules for when one is worth a closer look, and I check them by reading its chart. There are about 100 stocks on my list, and I have a full-time job.</p>
-    <figure class="sx"><img src="img/sweet-spot/00_chart_blurred.png" alt="A stock chart with price candles, average lines and volume, next to a long watchlist that has been blurred" loading="lazy"><figcaption>One stock on my screen. On the right is the list I had to get through, blurred because it’s mine.</figcaption></figure>
-    <p>Other scanners are fine for finding new stocks. I already had the stocks. I wanted something to check my list for my setup, and leave me alone the rest of the time.</p>
-    <p>You don’t need to know anything about investing to follow this. It’s about turning a checklist in my head into a product, with AI doing the building.</p>
+    <p>Some people buy stocks and hold them for weeks or months. They already know what they’re looking for, and they check for it by reading each stock’s chart. With about 100 stocks on a list and a full-time job, that’s a lot of charts. Some days there’s nothing to trade, and you only find that out after opening every one.</p>
+    <figure class="sx"><img src="img/sweet-spot/00_chart_blurred.png" alt="A stock chart with price candles, average lines and volume, next to a long watchlist that has been blurred" loading="lazy"><figcaption>One stock on the screen. On the right is the rest of the list to get through, blurred because it’s mine.</figcaption></figure>
+    <p>Other scanners are fine for finding new stocks. This is for people who already have their stocks. It needed to check the list they have for the setup they want, and leave them alone the rest of the time.</p>
+    <p>You don’t need to know anything about investing to follow this. It’s about turning a checklist in someone’s head into a product, with AI doing the building.</p>
   </div>
 </section>
 
 <section class="sec" id="scanr">
   <div class="wrap">
     <span class="label">Version one</span>
-    <h2>Scanr worked. It also flagged half my list.</h2>
+    <h2>Scanr worked. It also flagged half the list.</h2>
     <p>For Scanr, I pasted my rules into Claude and asked if it could be built. No brief, no wireframe. It took more than a dozen versions and about three weeks to get to one I used. I kept a log of how that went: <a href="../playground/scanr.html">what I tried, what broke and what I’d do differently →</a></p>
     <figure class="sx wide"><img src="img/sweet-spot/01_scanr_blurred.png" alt="The final Scanr dashboard, with grades, filters and colored rows. It says: found setups in 49 of 100 tickers. Stock names are blurred." loading="lazy"><figcaption>The final Scanr. Under the greeting: “Found setups in 49 of 100 tickers.”</figcaption></figure>
-    <p>Stocks got grades, and some got three at once. There were four colors, plus filters for grade, direction and price, because there was so much to filter. On the day of that screenshot, it found something in <strong>49 of my 100 stocks</strong>.</p>
-    <p class="crisis"><span>A tool that’s meant to narrow down my list shouldn’t hand me back half of it.</span></p>
+    <p>Stocks got grades, and some got three at once. There were four colors, plus filters for grade, direction and price, because there was so much to filter. On the day of that screenshot, it found something in <strong>49 of 100 stocks</strong>.</p>
+    <p class="crisis"><span>A tool that’s meant to narrow down your list shouldn’t hand you back half of it.</span></p>
     <h3>What I took from Scanr into Sweet Spot</h3>
     <ul class="sx-list">
       <li><a href="../playground/scanr.html#scope">Set the direction first.</a> The brief got written before the build this time.</li>
@@ -184,9 +184,9 @@ Don't build until I say yes.</pre><span class="chip good">✓ written before the
       <figure class="sx"><img src="img/sweet-spot/03_labels.png" alt="Three stacked boxes: Ready with 2 stocks, Almost there with 3 and what each one needs, and Nothing yet with the rest" loading="lazy"><figcaption>Sample data.</figcaption></figure>
       <div>
         <p class="ss-from"><span class="sx-tag">Carried over</span> <a href="../playground/scanr.html#taste">Scanr, lesson 03</a></p>
-        <p>A grade still left me with a question: what do I do with an A? <strong>Ready, Almost there and Nothing yet</strong> don’t need a legend, and each stock only gets one.</p>
+        <p>A grade still leaves you with a question: what do you do with an A? <strong>Ready, Almost there and Nothing yet</strong> don’t need a legend, and each stock only gets one.</p>
         <p><strong>Color does one job.</strong> The darker the box, the closer the stock is. In Scanr, green, blue, purple and red all meant something different.</p>
-        <p><strong>Almost there says what’s missing.</strong> “Needs more volume” tells me whether to check back. A lower grade never did.</p>
+        <p><strong>Almost there says what’s missing.</strong> “Needs more volume” tells you whether to check back. A lower grade never did.</p>
         <p><strong>Ready was the hard one.</strong> I worried it sounded like an instruction to buy. “Worth a look” was safer, but weak. I kept Ready and put the caveat right under it: “Meets all your rules. Not a buy signal.”</p>
       </div>
     </div>
@@ -200,7 +200,7 @@ Don't build until I say yes.</pre><span class="chip good">✓ written before the
     <h2>AI will happily add things. I had to take them off.</h2>
     <p>Adding a panel takes minutes now, so nothing stops you from adding ten. At one point the home screen listed all my entry rules. It looked thorough. But I know my rules. Not having to go through them is the point of the scanner.</p>
     <p>So Home got a rule of its own: <strong>it only shows what needs action today.</strong></p>
-    <figure class="sx wide"><img src="img/sweet-spot/02_home.png" alt="Sweet Spot home screen: three labelled lists on the left, one large chart on the right, with guidelines and open positions below" loading="lazy"><figcaption><span class="sx-tag">Now</span><br>What’s Ready, one chart, and anything I already own. Sample data.</figcaption></figure>
+    <figure class="sx wide"><img src="img/sweet-spot/02_home.png" alt="Sweet Spot home screen: three labelled lists on the left, one large chart on the right, with guidelines and open positions below" loading="lazy"><figcaption><span class="sx-tag">Now</span><br>What’s Ready, one chart, and anything you already own. Sample data.</figcaption></figure>
     <div class="sx-bugs">
       <div><h4>Taken off</h4><p>The entry rules, the Guide tab, the mini charts and groups on the watchlist, and the handwriting.</p></div>
       <div><h4>Never went on</h4><p>A section for popular sectors. It was my idea. It didn’t pass my own rule.</p></div>
@@ -278,7 +278,7 @@ Don't build until I say yes.</pre><span class="chip good">✓ written before the
 </main>
 <aside class="next">
   <p>Next case study</p>
-  <a href="inspira.html">Inspira: AI vendor matching →</a>
+  <a href="campaign-manager-agent.html">Campaign Manager Agent: AI agent in Slack →</a>
 </aside>
 <div class="strip"><span>© 2026 Ayo Odubola</span><span>Built with Claude Code</span></div>
 <script src="../case-studies/lightbox.js"></script>
